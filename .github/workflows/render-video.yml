@@ -1,0 +1,34 @@
+
+name: Render Mark-Zuck
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render video
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Render documentary
+        run: npx remotion render src/index.ts BlackboxDocumentary out/blackbox-documentary.mp4
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: blackbox-documentary
+          path: out/blackbox-documentary.mp4
+          if-no-files-found: error
+          
