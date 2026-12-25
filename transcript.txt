@@ -1,0 +1,320 @@
+[00:00.00 - 00:02.68] Imagine becoming one of the richest people on Earth.
+[00:03.52 - 00:05.74] You have more money than you could ever spend.
+[00:06.52 - 00:08.40] You can buy almost anything you want.
+[00:09.10 - 00:14.26] You can build companies, influence governments, and reach billions of people without leaving your house.
+[00:15.18 - 00:17.76] By every conventional measure, you've won.
+[00:18.86 - 00:23.40] Then you open your phone, and thousands of strangers are calling you a fraud.
+[00:24.28 - 00:25.72] Some want your company destroyed.
+[00:26.26 - 00:27.86] Some want you investigated.
+[00:28.48 - 00:37.36] Some are celebrating every time you lose money, and some seem to hate you so much that even your success feels like a personal insult.
+[00:38.46 - 00:45.82] Welcome to the life of Mark Zuckerberg, the man who helped connect the world, the man who became a billionaire before turning 30,
+[00:46.58 - 00:53.54] the man whose company changed how humanity communicates, and the man who has spent years explaining himself to lawmakers,
+[00:53.54 - 00:57.96] defenders, defending his company in court, and watching the public turn his name into
+[00:57.96 - 00:58.64] a punchline.
+[00:59.50 - 01:04.42] In 2026, Meta is facing another wave of legal battles over allegations involving
+[01:04.42 - 01:07.02] young users and the design of its platforms.
+[01:07.88 - 01:11.70] Meta disputes allegations that it deliberately engineered its products to addict children.
+[01:12.56 - 01:17.40] The stakes are enormous, and the man sitting at the center of this storm is the same
+[01:17.40 - 01:21.02] young entrepreneur who once wanted to build something that would bring people together.
+[01:21.62 - 01:22.70] So here's a question.
+[01:23.64 - 01:27.80] What happens when you achieve everything you ever dreamed of achieving, only to discover
+[01:27.80 - 01:30.10] that millions of people are rooting for you to fail?
+[01:31.08 - 01:34.60] And what if some of them have perfectly legitimate reasons to be angry?
+[01:35.58 - 01:39.14] Because the story of Mark Zuckerberg reveals something uncomfortable about success.
+[01:40.00 - 01:44.64] The higher you climb, the more people can see you, and eventually they can see
+[01:44.64 - 01:47.82] everything, including the things you'd rather they never noticed.
+[01:47.82 - 01:53.64] In February 2004, a Harvard student launched a website from his university dormitory.
+[01:54.38 - 01:55.68] It was called the Facebook.
+[01:56.62 - 01:57.76] The idea was simple.
+[01:58.72 - 02:03.26] Students could create profiles, connect with other students, and see who knew whom.
+[02:04.02 - 02:05.68] At first it was a campus project.
+[02:06.30 - 02:08.06] Then it spread to other universities.
+[02:08.70 - 02:11.32] Then it reached schools across the United States.
+[02:12.04 - 02:15.54] And soon the little website began to look like something much bigger.
+[02:16.32 - 02:18.94] Mark Zuckerberg had discovered a powerful idea.
+[02:19.60 - 02:23.00] People wanted a digital place where their social lives could exist.
+[02:24.10 - 02:28.06] Within a few years, Facebook had become one of the most important companies on the internet.
+[02:28.92 - 02:31.64] And Zuckerberg was no longer just a student who could code.
+[02:32.16 - 02:33.10] He was a founder.
+[02:33.94 - 02:34.50] A billionaire.
+[02:35.46 - 02:35.98] A celebrity.
+[02:36.78 - 02:41.26] A symbol of what happens when a young person sees an opportunity and refuses to let it go.
+[02:42.00 - 02:45.42] For millions of aspiring entrepreneurs, his story was irresistible.
+[02:45.54 - 02:48.16] A college dropout builds a global empire.
+[02:48.92 - 02:51.40] A young man turns an idea into billions of dollars.
+[02:52.22 - 02:53.82] A nobody becomes somebody.
+[02:54.70 - 02:55.52] This was the dream.
+[02:56.38 - 02:58.64] But there was a problem hiding inside that dream.
+[02:59.46 - 03:01.74] When you're unknown, your mistakes usually stay small.
+[03:02.30 - 03:03.20] When you're famous,
+[03:03.60 - 03:05.60] your mistakes can become international news.
+[03:06.42 - 03:07.82] And Zuckerberg was about to discover
+[03:07.82 - 03:10.14] just how expensive visibility could be.
+[03:10.96 - 03:13.46] Facebook's origin story has never been entirely simple.
+[03:13.46 - 03:25.28] Before Zuckerberg launched the Facebook, Harvard students Cameron Winklevoss, Tyler Winklevoss, and Divya Narendra had been working on a social networking project called Harvard Connection, later known as ConnectU.
+[03:26.14 - 03:32.20] They alleged that Zuckerberg had agreed to help build their website, then used their ideas while developing his own competing service.
+[03:33.04 - 03:34.34] Zuckerberg disputed their claims.
+[03:35.16 - 03:39.30] The dispute escalated into litigation. In 2008, the parties reached a settlement.
+[03:39.86 - 03:45.52] The details of the early conflict have been debated for years, and Hollywood would later turn the story into a dramatic film.
+[03:46.34 - 03:49.94] But beneath all the arguments was a question that follows successful founders everywhere.
+[03:50.86 - 03:51.72] Who deserves the credit?
+[03:52.60 - 03:54.14] The person who first imagined the idea?
+[03:54.74 - 03:56.06] The person who built the product?
+[03:56.80 - 03:59.50] The person who got it into the hands of millions?
+[04:00.46 - 04:04.48] In business, those questions can be worth billions of dollars.
+[04:04.48 - 04:08.48] And when the stakes become that high, friendships can collapse,
+[04:09.12 - 04:10.80] disagreements become lawsuits,
+[04:11.20 - 04:15.58] and a person's reputation can be shaped by a story that never seems to end.
+[04:16.52 - 04:19.24] Zuckerberg was learning an early lesson about ambition.
+[04:19.80 - 04:21.76] You can build something extraordinary
+[04:21.76 - 04:25.88] and still leave people feeling cheated, overlooked, or betrayed.
+[04:26.72 - 04:28.36] Sometimes those feelings are justified.
+[04:29.00 - 04:31.22] Sometimes the story is more complicated.
+[04:31.64 - 04:33.52] But once a conflict becomes public,
+[04:33.52 - 04:36.46] you don't get to control how people interpret it.
+[04:36.86 - 04:38.28] And the bigger your name becomes,
+[04:38.54 - 04:40.54] the further that interpretation travels.
+[04:41.24 - 04:44.32] For Zuckerberg, the early lawsuits were only the beginning.
+[04:45.02 - 04:47.84] Facebook was growing, its influence was spreading,
+[04:48.28 - 04:49.78] and the questions surrounding it
+[04:49.78 - 04:51.32] were getting much harder to answer.
+[04:52.16 - 04:54.84] For years, Facebook sold a compelling promise.
+[04:55.58 - 04:57.94] Connect with friends, share your life,
+[04:58.50 - 05:01.34] discover new people, build communities.
+[05:01.34 - 05:04.84] And for billions of users, it delivered real value.
+[05:05.50 - 05:07.42] Families could stay connected across continents.
+[05:08.00 - 05:09.64] Small businesses could find customers.
+[05:10.20 - 05:13.20] Communities could organize around causes that mattered to them.
+[05:13.72 - 05:15.42] But there was another side to the business.
+[05:16.22 - 05:20.28] Facebook's advertising model depended heavily on understanding its users.
+[05:20.92 - 05:22.60] Their interests. Their behavior.
+[05:23.14 - 05:25.44] The things they clicked. The things they watched.
+[05:26.02 - 05:27.58] The things they were likely to buy.
+[05:27.58 - 05:31.58] That information helped make Facebook enormously valuable.
+[05:32.42 - 05:35.52] It also raised a question that would follow the company for years.
+[05:36.18 - 05:39.54] How much should a company know about the people using its products?
+[05:40.22 - 05:45.22] And what happens when users don't fully understand how their information is being collected or shared?
+[05:46.10 - 05:51.20] In 2018, the Cambridge Analytica scandal brought those questions to the center of public attention.
+[05:51.74 - 05:57.28] The controversy involved the harvesting of personal information from Facebook users through an app,
+[05:57.28 - 06:00.60] with data also collected from many of their Facebook friends.
+[06:01.46 - 06:04.60] That information was used in political profiling and targeting.
+[06:05.58 - 06:10.70] The scandal exposed serious weaknesses in Facebook's handling of third-party access to user data.
+[06:11.42 - 06:16.44] The Federal Trade Commission later imposed a $5 billion civil penalty on Facebook,
+[06:16.90 - 06:19.60] and required sweeping changes to its privacy oversight.
+[06:20.56 - 06:21.90] $5 billion.
+[06:23.00 - 06:25.54] For most people, that's an unimaginable fortune.
+[06:25.54 - 06:28.30] For Facebook, it was a financial penalty.
+[06:29.22 - 06:33.78] For Zuckerberg, it became part of a much larger reputational problem.
+[06:34.56 - 06:37.14] He had built a company that helped people share their lives.
+[06:37.94 - 06:42.26] Now, people were asking whether that same company had protected their information adequately.
+[06:43.18 - 06:45.86] In the eyes of many critics, the story had changed.
+[06:46.72 - 06:50.60] Zuckerberg was no longer simply the brilliant young founder who had connected the world.
+[06:50.60 - 06:57.08] He was the face of a powerful company whose decisions could affect privacy, politics, and public trust.
+[06:58.06 - 06:59.70] And here's where success becomes complicated.
+[07:00.54 - 07:04.36] When a small company makes a mistake, the consequences may affect a few customers.
+[07:05.04 - 07:09.14] When a company serves billions of people, a mistake can become a public crisis.
+[07:09.98 - 07:14.70] The same scale that makes a business valuable also makes its failures impossible to ignore.
+[07:15.60 - 07:18.66] But privacy was only one front in the battle over Facebook's influence.
+[07:18.66 - 07:23.26] Another question was becoming increasingly difficult to avoid. What
+[07:23.26 - 07:27.18] responsibility does a company have when its product becomes part of people's
+[07:27.18 - 07:31.92] everyday lives, especially when those people are children? Imagine running a
+[07:31.92 - 07:36.26] platform used by billions of people. Some users want fewer restrictions.
+[07:36.84 - 07:40.74] Others want harmful content removed immediately. Some say the company
+[07:40.74 - 07:44.64] censors their opinions. Others say it allows dangerous ideas to spread.
+[07:44.64 - 07:49.72] Parents worry about what their children see. Politicians argue over misinformation.
+[07:51.18 - 07:54.58] Advertisers worry about appearing beside offensive material.
+[07:55.32 - 07:58.46] And every group believes the company should do something different.
+[07:59.44 - 08:02.90] Now imagine making a decision that affects all of them.
+[08:03.84 - 08:07.62] If you remove a controversial post, one group accuses you of censorship.
+[08:08.26 - 08:11.68] If you leave it up, another accuses you of irresponsibility.
+[08:11.68 - 08:16.06] If you change the algorithm, creators complain that their reach has collapsed.
+[08:16.72 - 08:22.72] If you leave the algorithm alone, critics accuse you of prioritizing engagement over people's well-being.
+[08:23.72 - 08:27.94] There are no easy answers here, and the pressure doesn't excuse every decision.
+[08:28.76 - 08:31.68] A company with enormous influence has enormous responsibilities.
+[08:32.72 - 08:37.54] It must be prepared to explain its choices and face consequences when it gets things wrong.
+[08:38.20 - 08:41.40] But the situation reveals a difficult truth about leadership.
+[08:42.26 - 08:45.80] The more people your decisions affect, the more people will disagree with you.
+[08:46.36 - 08:51.14] And the more power you have, the less convincing it becomes to say that your decisions don't matter.
+[08:52.36 - 08:57.10] For Zuckerberg, that burden has become particularly visible in the debate over young users.
+[08:58.02 - 09:02.54] Across the United States, families, school districts, and state governments have brought lawsuits
+[09:02.80 - 09:06.02] alleging that social media platforms harmed young people
+[09:06.02 - 09:09.24] and were designed in ways that encouraged excessive use.
+[09:10.30 - 09:11.90] Metta has disputed key allegations
+[09:11.90 - 09:14.38] and says it works to protect young users.
+[09:15.40 - 09:16.90] The legal battles have, nevertheless,
+[09:17.40 - 09:19.24] brought difficult questions into courtrooms.
+[09:20.04 - 09:21.00] What did the company know?
+[09:21.58 - 09:22.94] What risks did it recognize?
+[09:23.42 - 09:24.92] And what should it have done differently?
+[09:25.74 - 09:28.98] In March 2026, a jury in a New Mexico case
+[09:28.98 - 09:32.82] ordered Metta to pay a civil penalty of $375 million.
+[09:33.82 - 09:39.42] In a separate California case, a jury awarded $6 million in damages against Metta and Google
+[09:39.42 - 09:43.14] over claims involving social media use and harm to a young user.
+[09:44.10 - 09:48.00] Those outcomes are not the final word on every allegation, and Metta has challenged
+[09:48.00 - 09:48.90] adverse decisions.
+[09:49.76 - 09:51.30] Still, the stakes are real.
+[09:51.98 - 09:56.24] Behind the legal language are families asking whether the products their children used
+[09:56.24 - 09:57.24] were safe enough.
+[09:57.24 - 10:01.42] Behind the corporate statements are difficult questions about responsibility.
+[10:02.52 - 10:07.28] And behind the headlines is the CEO whose decisions are being examined at a scale few
+[10:07.28 - 10:08.92] leaders have ever experienced.
+[10:09.68 - 10:12.54] This is where the easy version of our story breaks down.
+[10:13.28 - 10:17.16] It's tempting to say that Zuckerberg is simply hated because he's successful.
+[10:17.82 - 10:19.04] That would be too convenient.
+[10:19.82 - 10:21.52] Some criticism is fueled by envy.
+[10:22.00 - 10:23.16] Some is exaggerated.
+[10:23.16 - 10:26.74] Some comes from people who know very little about the person they are attacking,
+[10:27.58 - 10:30.56] but some criticism comes from people who believe they have been harmed.
+[10:31.26 - 10:33.06] Those voices deserve to be heard.
+[10:33.82 - 10:35.58] The real lesson is more complicated.
+[10:36.40 - 10:38.68] Success does not make you immune to criticism.
+[10:39.00 - 10:41.98] It makes the consequences of your decisions much bigger,
+[10:41.98 - 10:45.40] and it gives the entire world a reason to pay attention.
+[10:46.18 - 10:47.38] Then came the metaverse.
+[10:48.06 - 10:51.22] In 2021, Facebook changed its corporate name to Meta,
+[10:51.22 - 10:57.64] signaling Zuckerberg's ambition to build the next generation of digital experiences around virtual and augmented reality.
+[10:58.56 - 10:59.74] The vision was enormous.
+[11:00.70 - 11:02.62] Imagine working in a virtual office,
+[11:03.32 - 11:04.90] meeting friends in digital spaces,
+[11:05.48 - 11:06.92] attending events without traveling,
+[11:07.62 - 11:11.22] moving through a version of the internet that felt less like looking at a screen
+[11:11.22 - 11:13.34] and more like stepping inside a world.
+[11:14.18 - 11:17.52] Zuckerberg believed this could become the next major computing platform,
+[11:18.22 - 11:20.30] and he was willing to spend heavily to build it.
+[11:20.30 - 11:22.58] But the public reaction was brutal.
+[11:23.48 - 11:26.42] The company invested billions in its Reality Labs division,
+[11:26.72 - 11:31.10] while its virtual reality ambitions struggled to convince many consumers and investors.
+[11:32.00 - 11:33.94] Its avatar graphics became a running joke.
+[11:34.54 - 11:36.96] Its business strategy came under intense scrutiny.
+[11:37.70 - 11:42.08] And every new announcement gave critics another opportunity to question Zuckerberg's judgment.
+[11:42.64 - 11:46.26] To understand the pressure, consider the position he was in.
+[11:46.26 - 11:50.38] He had already built one of the world's most influential technology companies.
+[11:50.82 - 11:55.88] He had Instagram. He had WhatsApp. He had billions of users across Metis platforms.
+[11:56.38 - 11:58.76] He had enough money to walk away from almost any problem.
+[11:59.14 - 12:04.34] Yet he was betting enormous sums on a future that many people simply did not believe in.
+[12:04.86 - 12:06.62] From the outside, it looked reckless.
+[12:07.22 - 12:11.52] To his critics, it was evidence that a powerful CEO could lose touch with ordinary users.
+[12:11.52 - 12:16.36] To Zuckerberg, it was a long-term investment in what he believed would come next.
+[12:16.86 - 12:18.12] And that distinction matters.
+[12:18.76 - 12:21.24] Entrepreneurs must sometimes make unpopular decisions.
+[12:21.60 - 12:26.38] If they only pursue ideas that everyone already understands, they may never build anything genuinely new.
+[12:27.10 - 12:31.32] But ambition can become a weakness when a founder grows too attached to a vision.
+[12:32.18 - 12:33.40] Money can buy time.
+[12:33.80 - 12:36.54] It cannot guarantee that the market will agree with you.
+[12:36.96 - 12:40.62] And being successful in one era does not mean you can predict the next one.
+[12:41.18 - 12:44.18] The metaverse became a costly lesson in uncertainty.
+[12:44.84 - 12:47.60] It also showed how fame changes the experience of failure.
+[12:48.26 - 12:52.18] An ordinary entrepreneur can make a bad investment, learn from it, and move on.
+[12:52.78 - 12:56.60] When you're Mark Zuckerberg, your failed experiments can become global entertainment.
+[12:57.26 - 13:00.32] People don't just question the project, they question your intelligence,
+[13:00.92 - 13:05.66] your judgment, your character, and sometimes they start rooting for your downfall.
+[13:06.20 - 13:10.82] Spend enough time reading comments about famous billionaires and a strange pattern begins to emerge.
+[13:11.48 - 13:14.92] People don't merely disagree with their decisions. They want them to lose.
+[13:15.56 - 13:18.60] They want the company to collapse. They want the fortune to disappear.
+[13:19.20 - 13:22.22] They celebrate a falling stock price as though it were a personal victory.
+[13:23.02 - 13:27.56] Why? Part of the answer is obvious. Powerful people can make decisions that hurt others.
+[13:27.98 - 13:32.88] Their companies can dominate markets, influence public debate, and affect millions of livelihoods.
+[13:32.88 - 13:35.84] Anger can be a legitimate response to those consequences.
+[13:36.72 - 13:39.20] But another part of the answer is psychological.
+[13:40.14 - 13:41.78] We compare ourselves with other people.
+[13:42.48 - 13:44.56] And success makes comparison difficult.
+[13:45.38 - 13:48.88] When someone appears to have everything we want, their achievements can remind us
+[13:48.88 - 13:50.66] of what we haven't achieved ourselves.
+[13:51.54 - 13:53.98] Their wealth becomes a symbol of unfairness.
+[13:54.52 - 13:56.12] Their confidence becomes arrogance.
+[13:56.94 - 14:00.98] Their mistakes become proof that they never deserved their success in the first place.
+[14:01.98 - 14:07.46] Psychologists have studied related phenomena, including envy, social comparison, and schadenfreude,
+[14:07.88 - 14:11.12] the pleasure some people feel when another person experiences misfortune.
+[14:11.98 - 14:16.20] Research on these subjects offers useful ways to understand public reactions to successful people.
+[14:16.90 - 14:23.08] It does not prove that everyone who criticizes a billionaire is jealous, hypocritical, or morally worse than the person they criticize.
+[14:23.48 - 14:25.12] That would be an unfair conclusion.
+[14:25.66 - 14:30.58] Still, it helps explain why some people seem to enjoy a successful person's failure more
+[14:30.58 - 14:31.58] than they care about the facts.
+[14:32.28 - 14:34.70] The billionaire loses money, and strangers celebrate.
+[14:35.36 - 14:39.32] A CEO makes a mistake, and people treat it as evidence that his entire life is a
+[14:39.32 - 14:39.54] fraud.
+[14:40.24 - 14:43.94] A public figure apologizes, and the apology becomes another reason to attack
+[14:43.94 - 14:44.16] him.
+[14:44.88 - 14:47.88] At some point, the person becomes a character in a story.
+[14:48.54 - 14:52.68] The audience decides who the villain is, and once that decision has been made, every
+[14:52.68 - 14:54.62] Every new event is interpreted through the same lens.
+[14:55.46 - 14:57.08] This is the trap of becoming a symbol.
+[14:57.86 - 14:59.66] People stop asking what you actually did.
+[15:00.22 - 15:02.68] They start asking what your existence represents to them.
+[15:03.62 - 15:05.52] Zuckerberg represents different things to different people.
+[15:06.22 - 15:09.14] To some, he represents innovation and extraordinary ambition.
+[15:09.72 - 15:12.92] To others, he represents the dangers of concentrated corporate power.
+[15:13.68 - 15:15.34] To some, he's a brilliant entrepreneur.
+[15:15.92 - 15:18.96] To others, he's the face of everything they dislike about social media.
+[15:19.30 - 15:21.18] And to millions who have never met him.
+[15:21.18 - 15:23.32] He is simply a name they recognize.
+[15:24.04 - 15:26.34] They don't know the person. They know the story.
+[15:27.32 - 15:28.38] Here's something worth remembering.
+[15:29.12 - 15:31.48] You don't need to be a billionaire to experience this.
+[15:32.02 - 15:34.22] It happens on a smaller scale every day.
+[15:34.96 - 15:37.88] A person gets promoted and a colleague begins treating them differently.
+[15:38.66 - 15:41.90] A business owner starts making money and old friends accuse them of changing.
+[15:42.84 - 15:48.48] Someone builds an audience online and strangers begin examining their appearance, relationships, opinions, and mistakes.
+[15:48.48 - 15:53.02] A person who was once ignored suddenly becomes a target of attention.
+[15:54.06 - 15:55.00] The scale changes.
+[15:55.50 - 15:57.12] The underlying problem is familiar.
+[15:57.90 - 16:01.90] When people know very little about you, they have room to imagine who you are.
+[16:02.54 - 16:06.46] When your life becomes public, they begin constructing a version of you from fragments.
+[16:07.30 - 16:07.74] A headline.
+[16:08.36 - 16:08.92] A photograph.
+[16:09.64 - 16:10.02] A rumor.
+[16:10.62 - 16:11.16] A mistake.
+[16:11.90 - 16:13.56] A short video taken out of context.
+[16:13.56 - 16:19.24] Before long, that version of you may become more powerful than the actual person, and
+[16:19.24 - 16:20.96] you can spend years trying to correct it.
+[16:21.84 - 16:23.90] This is one of the hidden costs of fame.
+[16:24.72 - 16:28.88] You gain influence over your public image, but you lose control over it.
+[16:29.40 - 16:30.42] You can explain yourself.
+[16:30.94 - 16:31.72] You can apologize.
+[16:32.54 - 16:33.28] You can improve.
+[16:33.96 - 16:35.22] You can even change completely.
+[16:36.08 - 16:37.06] Some people will notice.
+[16:37.88 - 16:40.98] Others will keep judging the person they decided you were years ago.
+[16:41.80 - 16:48.02] That doesn't mean you should ignore criticism. Quite the opposite. If people point out a genuine mistake, listen.
+[16:48.86 - 16:55.00] If your decisions hurt someone, take responsibility. If your business causes harm, work to fix it.
+[16:55.92 - 16:58.34] Success is not a license to behave however you want.
+[16:59.34 - 17:04.74] But there is a difference between accepting accountability and spending your life begging everyone to approve of you.
+[17:05.64 - 17:09.04] One can make you a better leader. The other can make you a prisoner.
+[17:09.66 - 17:11.94] And this brings us back to Mark Zuckerberg.
+[17:13.18 - 17:14.94] He has built an extraordinary business.
+[17:15.56 - 17:18.16] He has also made decisions that deserve scrutiny,
+[17:18.30 - 17:22.20] and his company continues to face serious questions about privacy,
+[17:22.64 - 17:26.04] competition, and the effects of its platforms on young users.
+[17:26.84 - 17:28.22] Both facts can be true.
+[17:28.94 - 17:32.08] He doesn't need to be a perfect person for his achievements to matter,
+[17:32.46 - 17:36.16] and his achievements don't make him immune to the consequences of his mistakes.
+[17:36.16 - 17:40.04] Perhaps that is the most uncomfortable part of his story.
+[17:40.96 - 17:43.50] The world wants simple heroes and simple villains.
+[17:44.34 - 17:47.64] Real people rarely fit neatly into either category.
+[17:48.62 - 17:50.78] So when did Mark Zuckerberg lose it?
+[17:51.56 - 17:53.74] When he lost control of the Facebook story?
+[17:54.36 - 17:56.74] When the privacy scandals damaged public trust?
+[17:57.44 - 17:59.90] When his metaverse ambitions became a punchline?
+[18:00.50 - 18:04.72] When lawsuits and investigations turned his decisions into subjects of global debate?
+[18:04.72 - 18:08.42] There is no single day that explains all of it.
+[18:09.00 - 18:11.60] The title of this story points to something more subtle.
+[18:12.12 - 18:18.16] The day Zuckerberg became famous was the day he began losing the possibility of being seen simply as Mark.
+[18:18.88 - 18:23.70] He became a symbol, a billionaire, a founder, a target,
+[18:24.48 - 18:28.02] a success story to some people, and a cautionary tale to others.
+[18:28.76 - 18:32.04] His achievements became public property in the minds of strangers.
+[18:32.92 - 18:33.92] So did his mistakes.
+[18:33.92 - 18:37.70] And once that happens, you cannot make everybody happy.
+[18:38.36 - 18:42.92] You can build a company that connects billions of people, and some will accuse you of destroying
+[18:42.92 - 18:43.86] the way people connect.
+[18:44.38 - 18:47.52] You can invest in the future, and some will call you delusional.
+[18:48.14 - 18:52.26] You can make a mistake, learn from it, and still be remembered for the mistake.
+[18:53.02 - 18:55.54] That's the price of being known at a global scale.
+[18:56.18 - 18:59.84] But there is a lesson here for anyone who wants to build something meaningful.
+[19:00.44 - 19:03.84] Don't pursue success believing that it will make everybody love you.
+[19:04.32 - 19:04.84] It won't.
+[19:05.54 - 19:07.80] Don't assume that wealth will silence your critics.
+[19:08.14 - 19:12.48] It may give you more resources to respond, but it can also make you a bigger target.
+[19:13.22 - 19:16.68] And don't mistake public approval for proof that you're doing the right thing.
+[19:17.20 - 19:19.58] Sometimes people applaud decisions that are wrong.
+[19:20.34 - 19:22.86] Sometimes they condemn decisions that are necessary.
+[19:23.94 - 19:28.20] Your responsibility is to keep learning, make better decisions.
