@@ -1,0 +1,88 @@
+name: Transcribe voiceover
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - public/mark_voiceover.mp3
+      - .github/workflows/transcribe.yml
+
+permissions:
+  contents: write
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Whisper
+        run: pip install faster-whisper==1.1.1 requests
+
+      - name: Transcribe with word timings
+        run: |
+          cat > /tmp/transcribe.py <<'PY'
+          import json
+          from faster_whisper import WhisperModel
+
+          # Helps Whisper spell the names correctly
+          NAMES = ("Mark Zuckerberg, Facebook, TheFacebook, Meta, Cameron Winklevoss, "
+                   "Tyler Winklevoss, Divya Narendra, HarvardConnection, ConnectU, "
+                   "Cambridge Analytica, Federal Trade Commission, Reality Labs, "
+                   "The Blackbox Report.")
+
+          model = WhisperModel("medium.en", device="cpu", compute_type="int8")
+          segments, info = model.transcribe(
+              "public/mark_voiceover.mp3",
+              language="en",
+              word_timestamps=True,
+              initial_prompt=NAMES,
+              condition_on_previous_text=False,
+          )
+
+          captions, lines = [], []
+
+          def clock(t):
+              return f"{int(t // 60):02d}:{t % 60:05.2f}"
+
+          for seg in segments:
+              line = f"[{clock(seg.start)} - {clock(seg.end)}] {seg.text.strip()}"
+              print(line, flush=True)
+              lines.append(line)
+              for w in seg.words:
+                  # Same shape as the Caption type in @remotion/captions
+                  captions.append({
+                      "text": w.word,
+                      "startMs": round(w.start * 1000),
+                      "endMs": round(w.end * 1000),
+                      "timestampMs": round((w.start + w.end) * 500),
+                      "confidence": round(w.probability, 3),
+                  })
+
+          if not captions:
+              raise SystemExit("No speech found. Check the MP3 file.")
+
+          with open("src/captions.json", "w") as f:
+              json.dump(captions, f, indent=1)
+          with open("transcript.txt", "w") as f:
+              f.write("\n".join(lines) + "\n")
+
+          print(f"{len(captions)} words, {clock(info.duration)} of audio")
+          PY
+          python /tmp/transcribe.py
+
+      - name: Save results to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/captions.json transcript.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "Add voiceover word timings"
+          git pull --rebase
+          git push
