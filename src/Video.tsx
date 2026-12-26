@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, interpolate, staticFile,
   useCurrentFrame} from 'remotion';
 import {Origin} from './Origin';
+import {Credit} from './Credit';
 
 const FPS = 30;
 const HALF = 0.4; // the overlap is twice this, in seconds
@@ -10,6 +11,7 @@ const START = 190.96; // voiceover time where the video begins
 // Add one line here for each new section
 const SECTIONS = [
   {Scene: Origin, from: START, to: 219.86, enter: 'slide'},
+  {Scene: Credit, from: 219.86, to: 240.46, enter: 'slide'},
 ];
 
 const END = SECTIONS[SECTIONS.length - 1].to;
