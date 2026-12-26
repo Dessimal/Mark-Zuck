@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "npm install --no-save @remotion/player@$(node -p \"require('./node_modules/remotion/package.json').version\") vite@6 && npx vite build",
+  "outputDirectory": "dist"
+}
