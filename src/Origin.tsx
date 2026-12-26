@@ -1,229 +1,202 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, spring, staticFile,
-  useCurrentFrame, useVideoConfig} from 'remotion';
+  useCurrentFrame} from 'remotion';
 import captions from './captions.json';
 
-const FPS = 30;
-const START = 190.96; // voiceover time (s) where this section begins
-const END = 219.86;
-export const ORIGIN_FRAMES = Math.round((END - START) * FPS);
+export const FPS = 30;
+export const VIDEO_START = 190.96;
+export const useT = () => VIDEO_START + useCurrentFrame() / FPS;
 
-// Voiceover time of the first word matching `re` after `after`
-const cue = (re: RegExp, after: number, fallback: number): number => {
-  const w = captions.find((c) => c.startMs >= after * 1000 && re.test(c.text));
-  return w && w.startMs / 1000 < after + 14 ? w.startMs / 1000 : fallback;
-};
-
-const CUE = {
-  split: 193.46,
-  cameron: cue(/cameron/i, 193.4, 196),
-  tyler: cue(/tyler/i, 193.4, 197.5),
-  divya: cue(/divya/i, 193.4, 199),
-  harvard: cue(/connection/i, 199, 202.5) - 0.4,
-  connectU: cue(/connect\s?u/i, 201, 204.4),
-  allege: 206.14,
-  dispute: 213.04,
-  lawsuit: 215.16,
-  settle: cue(/settlement/i, 216, 218.6),
-};
-
-const IO = Easing.bezier(0.65, 0, 0.35, 1);
-const OUT = Easing.bezier(0.16, 1, 0.3, 1);
-const tween = (t: number, a: number, b: number, from = 0, to = 1, easing = IO) =>
+export const IO = Easing.bezier(0.65, 0, 0.35, 1);
+export const OUT = Easing.bezier(0.16, 1, 0.3, 1);
+export const tween = (t: number, a: number, b: number, from = 0, to = 1, easing = IO) =>
   interpolate(t, [a, b], [from, to], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing});
 
-const useT = () => START + useCurrentFrame() / FPS;
-const pop = (t: number, at: number, damping = 10) =>
-  spring({frame: (t - at) * FPS, fps: FPS, config: {damping, stiffness: 140}});
-
-const Box: React.FC<{x: number; y: number; w: number; h: number; children?: React.ReactNode;
-  style?: React.CSSProperties}> = ({x, y, w, h, children, style}) => (
-  <div style={{position: 'absolute', left: x, top: y, width: w, height: h,
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    textAlign: 'center', ...style}}>{children}</div>
-);
-const Pic: React.FC<{name: string; style: React.CSSProperties}> = ({name, style}) => (
-  <Img src={staticFile(`images/${name}.png`)} style={{position: 'absolute', ...style}} />
-);
+// Time the voice says a word
+export const cue = (re: RegExp, after: number, fallback: number): number => {
+  const w = captions.find((c) => c.startMs >= after * 1000 && re.test(c.text));
+  return w && w.startMs / 1000 < after + 14 ? w.startMs / 1000 : fallback;
+};
+export const between = (a: number, b: number) =>
+  captions.filter((c) => c.startMs >= a * 1000 && c.startMs < b * 1000);
 
 const line = 'rgba(255,255,255,.2)';
-const Backdrop = () => (
-  <AbsoluteFill style={{background:
-    `linear-gradient(${line} 2px,transparent 2px) 0 60px/108px 120px,` +
-    `linear-gradient(90deg,${line} 2px,transparent 2px) 0 0/108px 120px,` +
-    'radial-gradient(ellipse 75% 80% at center,#d0d1d3 0%,#aeafb2 45%,#77787b 75%,#3b3c3f 100%)'}} />
+export const GRID =
+  `linear-gradient(${line} 2px,transparent 2px) 0 60px/108px 120px,` +
+  `linear-gradient(90deg,${line} 2px,transparent 2px) 0 0/108px 120px,` +
+  'radial-gradient(ellipse 75% 80% at center,#d0d1d3 0%,#aeafb2 45%,#77787b 75%,#3b3c3f 100%)';
+
+export const Pic: React.FC<{name: string; style: React.CSSProperties}> = ({name, style}) => (
+  <Img pauseWhenLoading src={staticFile(`images/${name}.png`)} style={style} />
 );
 
-// 1. Tile slides in, then rushes the camera
-const Tile = () => {
-  const t = useT();
-  if (t > CUE.split + 0.15) return null;
-  const x = (1 - pop(t, START, 13)) * -900;
-  const rush = tween(t, CUE.split - 0.4, CUE.split + 0.1, 1, 1.6, Easing.in(Easing.cubic));
-  const sweep = tween(t, START + 0.5, START + 1.5, -300, 500);
-  return (
-    <Box x={490} y={210} w={300} h={300} style={{transform: `translateX(${x}px) scale(${rush})`,
-      filter: 'drop-shadow(0 40px 40px rgba(0,0,0,.4))'}}>
-      <Pic name="tile" style={{width: 300}} />
-      <Pic name="facebook-logo" style={{width: 170}} />
-      <div style={{position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 40}}>
-        <div style={{position: 'absolute', left: sweep, top: -20, width: 80, height: 340,
-          transform: 'skewX(-20deg)', background:
-          'linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)'}} />
-      </div>
-    </Box>
-  );
+const HIDE_LEGS = true; // set to false after uploading true top-down images
+
+const C = {
+  split: cue(/before/i, 193, 193.5),
+  cameron: cue(/cameron/i, 193.4, 196),
+  tyler: cue(/tyler/i, 193.4, 197.5),
+  divya: cue(/divya/i, 193.4, 199),
+  harvard: cue(/harvard/i, 199, 202.5),
+  connectU: cue(/connect\s?u/i, 201, 204.4),
+  allege: cue(/they/i, 205.5, 206.14),
+  dispute: cue(/zuckerberg/i, 212.5, 213.04),
+  lawsuit: cue(/dispute/i, 214.6, 215.16),
+  settle: cue(/settlement/i, 216, 218.6),
 };
 
-// 2. Liquid split into three, snap back, flip to ConnectU, zoom out
-const Split = () => {
+const abs = (x: number, y: number, w: number, h: number): React.CSSProperties => ({
+  position: 'absolute', left: x, top: y, width: w, height: h,
+  display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center'});
+
+const Block = () => {
   const t = useT();
-  if (t < CUE.split || t > CUE.allege) return null;
-  const open = tween(t, CUE.split, CUE.split + 0.9);
-  const join = pop(t, CUE.harvard, 8);
-  const flip = tween(t, CUE.connectU - 0.3, CUE.connectU + 0.6, 0, 360);
-  const zoom = tween(t, CUE.allege - 0.4, CUE.allege, 1, 0.3, Easing.in(Easing.cubic));
+  if (t > C.allege + 0.4) return null;
+  const rise = tween(t, VIDEO_START, VIDEO_START + 1.5, 620, 0, OUT);
+  const zoomIn = tween(t, VIDEO_START + 1, C.split, 1, 1.3);
+  const settleBack = tween(t, C.split, C.split + 1, 0, 0.3);
+  const zoomOut = tween(t, C.connectU + 0.6, C.allege + 0.4, 0, 0.55);
+  const fade = tween(t, C.allege - 0.3, C.allege + 0.4, 1, 0);
+  const open = tween(t, C.split, C.split + 1);
+  const join = spring({frame: (t - C.harvard + 0.2) * FPS, fps: FPS,
+    config: {damping: 9, stiffness: 130}});
+  const spin = tween(t, C.connectU - 0.2, C.connectU + 0.6, 0, 180);
   const names = ['Cameron Winklevoss', 'Tyler Winklevoss', 'Divya Narendra'];
-  const times = [CUE.cameron, CUE.tyler, CUE.divya];
-  const mix = (a: number, b: number) => a + (b - a) * join;
-  const rects = names.map((_, i) => ({
-    x: mix(400 + 160 * i + (130 + 360 * i - 400 - 160 * i) * open, 280 + 240 * i),
-    y: mix(120 + 90 * open, 170),
-    w: mix(161 + 139 * open, 241),
-    h: mix(480 - 180 * open, 380),
-    r: mix(4 + 36 * open, 6),
-  }));
+  const times = [C.cameron, C.tyler, C.divya];
+  const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+  const card = t > C.harvard + 0.6;
+  const gooey = (t < C.split + 1.1) || (t > C.harvard - 0.2);
+  const face: React.CSSProperties = {...abs(0, 0, 720, 380), background: '#111',
+    borderRadius: 30, color: '#fff', fontSize: 64, fontWeight: 900,
+    backfaceVisibility: 'hidden'};
+
   return (
-    <AbsoluteFill style={{transform: `scale(${zoom}) perspective(1400px) rotateY(${flip}deg)`}}>
-      <AbsoluteFill style={{filter: 'drop-shadow(0 30px 30px rgba(0,0,0,.35))'}}>
-        <AbsoluteFill style={{filter: 'url(#goo)'}}>
-          {rects.map((r, i) => (
-            <Box key={i} x={r.x} y={r.y} w={r.w} h={r.h}
-              style={{background: '#111', borderRadius: r.r}} />
-          ))}
-        </AbsoluteFill>
-      </AbsoluteFill>
-      {join < 0.05 && rects.map((r, i) => {
-        const f = tween(t, times[i] - 0.15, times[i] + 0.25);
-        return (
-          <Box key={i} {...r} style={{color: '#fff', opacity: open,
-            fontSize: f < 0.5 ? 160 : 30, fontWeight: 800,
-            transform: `scaleX(${Math.abs(1 - 2 * f)})`}}>
-            {f < 0.5 ? '?' : names[i]}
-          </Box>
-        );
-      })}
-      <Box x={280} y={170} w={720} h={380} style={{color: '#fff', fontSize: 64, fontWeight: 800,
-        opacity: tween(t, CUE.harvard + 0.15, CUE.harvard + 0.4)}}>
-        {flip < 90 ? 'HarvardConnection' : 'ConnectU'}
-      </Box>
+    <AbsoluteFill style={{opacity: fade,
+      transform: `translateY(${rise}px) scale(${zoomIn - settleBack - zoomOut})`,
+      filter: 'drop-shadow(0 30px 30px rgba(0,0,0,.35))'}}>
+      {t < C.split && (
+        <div style={abs(460, 180, 360, 360)}>
+          <Pic name="tile" style={{position: 'absolute', width: 360}} />
+          <Pic name="facebook-logo" style={{position: 'absolute', width: 200}} />
+        </div>
+      )}
+      {t >= C.split && !card && (
+        <>
+          <AbsoluteFill style={{filter: gooey ? 'url(#goo)' : undefined}}>
+            {names.map((n, i) => (
+              <div key={n} style={{
+                ...abs(mix(mix(460 + 120 * i, 130 + 360 * i, open), 280 + 240 * i, join),
+                  mix(mix(180, 210, open), 170, join),
+                  mix(mix(121, 300, open), 241, join),
+                  mix(mix(360, 300, open), 380, join)),
+                background: '#111', borderRadius: 30}} />
+            ))}
+          </AbsoluteFill>
+          {join < 0.05 && names.map((n, i) => {
+            const f = tween(t, times[i] - 0.15, times[i] + 0.25);
+            return (
+              <div key={n} style={{...abs(130 + 360 * i, 210, 300, 300), color: '#fff',
+                opacity: open, fontWeight: 900, fontSize: f < 0.5 ? 170 : 40,
+                transform: `scaleX(${Math.abs(1 - 2 * f)})`}}>
+                {f < 0.5 ? '?' : n}
+              </div>
+            );
+          })}
+        </>
+      )}
+      {card && (
+        <div style={{...abs(280, 170, 720, 380), perspective: 1400}}>
+          <div style={{position: 'relative', width: 720, height: 380,
+            transformStyle: 'preserve-3d', transform: `rotateY(${spin}deg)`}}>
+            <div style={face}>HarvardConnection</div>
+            <div style={{...face, transform: 'rotateY(180deg)'}}>ConnectU</div>
+          </div>
+        </div>
+      )}
     </AbsoluteFill>
   );
 };
 
-// 3. Overhead accusation, then the dispute line
-const Allege = () => {
+const Accuse = () => {
   const t = useT();
-  if (t < CUE.allege || t > CUE.lawsuit) return null;
-  const zoom = tween(t, CUE.allege, CUE.allege + 1.2, 3, 1.05, OUT) -
-    tween(t, CUE.allege + 1.2, CUE.dispute, 0, 0.1, Easing.linear);
+  if (t < C.allege - 0.5 || t >= C.lawsuit) return null;
+  const scale = tween(t, C.allege - 0.5, C.allege + 1, 2.4, 1.08, OUT) -
+    tween(t, C.allege + 1, C.lawsuit, 0, 0.08);
   const figures = [
-    {n: 'hoodie', x: 640, y: 360, w: 180, rot: 0},
-    {n: 'pointer', x: 640, y: 140, w: 120, rot: 180},
-    {n: 'pointer', x: 350, y: 540, w: 120, rot: 60},
-    {n: 'pointer', x: 930, y: 540, w: 120, rot: -60},
+    {n: 'hoodie', x: 640, y: 370, w: 210, r: 0, cut: 66},
+    {n: 'pointer', x: 640, y: 100, w: 140, r: 180, cut: 52},
+    {n: 'pointer', x: 330, y: 570, w: 140, r: 60, cut: 52},
+    {n: 'pointer', x: 950, y: 570, w: 140, r: -60, cut: 52},
   ];
-  const words = 'Zuckerberg disputed their claims.'.split(' ');
-  const exit = tween(t, CUE.lawsuit - 0.35, CUE.lawsuit, 0, -1280, Easing.in(Easing.cubic));
+  const dim = tween(t, C.dispute - 0.3, C.dispute);
+  const out = tween(t, C.lawsuit - 0.25, C.lawsuit, 1, 0);
   return (
-    <AbsoluteFill style={{transform: `translateX(${exit}px)`}}>
-      <AbsoluteFill style={{transform: `scale(${zoom})`}}>
-        {figures.map((f, i) => (
-          <Box key={i} x={f.x - 200} y={f.y - 200} w={400} h={400}>
-            <Pic name={f.n} style={{width: f.w, transform: `rotate(${f.rot}deg)`,
-              filter: 'drop-shadow(12px 18px 14px rgba(0,0,0,.3))'}} />
-          </Box>
-        ))}
-      </AbsoluteFill>
-      <div style={{position: 'absolute', left: 40, top: 36, padding: '10px 20px',
-        background: '#111', color: '#fff', fontSize: 28}}>THEIR ALLEGATION</div>
-      <AbsoluteFill style={{background: '#111',
-        opacity: tween(t, CUE.dispute - 0.3, CUE.dispute, 0, 0.75)}} />
-      <Box x={0} y={300} w={1280} h={120} style={{gap: 18, color: '#fff', fontSize: 56,
-        fontWeight: 800}}>
-        {words.map((w, i) => {
-          const p = pop(t, CUE.dispute + i * 0.22);
-          return <span key={w} style={{opacity: Math.min(1, p),
-            transform: `translateY(${(1 - p) * 80}px)`}}>{w}</span>;
+    <AbsoluteFill style={{opacity: tween(t, C.allege - 0.5, C.allege) * out}}>
+      <AbsoluteFill style={{transform: `scale(${scale})`, opacity: 1 - 0.85 * dim}}>
+        {figures.map((f, i) => {
+          const mask = HIDE_LEGS
+            ? `linear-gradient(#000 ${f.cut}%,transparent ${f.cut + 8}%)` : undefined;
+          return (
+            <div key={i} style={abs(f.x - 250, f.y - 250, 500, 500)}>
+              <Pic name={f.n} style={{width: f.w, transform: `rotate(${f.r}deg)`,
+                WebkitMaskImage: mask, maskImage: mask}} />
+            </div>
+          );
         })}
-      </Box>
+      </AbsoluteFill>
+      <div style={{...abs(0, 280, 1280, 160), gap: 20, fontSize: 64, fontWeight: 900}}>
+        {between(C.dispute - 0.1, C.lawsuit - 0.2).map((w) => {
+          const p = tween(t, w.startMs / 1000, w.startMs / 1000 + 0.3, 0, 1, OUT);
+          return (
+            <span key={w.startMs} style={{opacity: p,
+              transform: `translateY(${(1 - p) * 60}px)`}}>{w.text.trim()}</span>
+          );
+        })}
+      </div>
     </AbsoluteFill>
   );
 };
 
-// 4. Tug-of-war, gavel, settlement
 const Lawsuit = () => {
   const t = useT();
-  if (t < CUE.lawsuit - 0.35) return null;
-  const enter = tween(t, CUE.lawsuit - 0.35, CUE.lawsuit + 0.15, 1280, 0, OUT);
-  const hit = CUE.settle;
-  const tension = tween(t, CUE.lawsuit + 0.3, hit, 0, 1, Easing.in(Easing.quad));
-  const release = pop(t, hit, 7);
-  const stretch = tension * (1 - release);
-  const shake = t < hit ? Math.sin(t * 70) * 16 * tension : 0;
-  const swing = tween(t, hit - 0.35, hit, 70, 0, Easing.in(Easing.cubic));
-  const stamp = pop(t, hit + 0.2, 12);
+  if (t < C.lawsuit || t > 220.2) return null;
+  const hot = t < C.settle;
+  const heat = hot ? tween(t, C.lawsuit, C.lawsuit + 0.4) : 0;
+  const amp = heat * tween(t, C.lawsuit, C.settle, 6, 22);
+  const shake = `translate(${Math.sin(t * 61) * amp}px,${Math.cos(t * 47) * amp * 0.6}px) ` +
+    `rotate(${Math.sin(t * 39) * amp * 0.06}deg)`;
+  const word = between(C.lawsuit - 0.05, C.settle - 0.05)
+    .filter((w) => w.startMs / 1000 <= t).pop();
+  const pop = word ? tween(t, word.startMs / 1000, word.startMs / 1000 + 0.18, 1.5, 1, OUT) : 1;
+  const land = tween(t, C.settle - 0.15, C.settle, 0, 1, Easing.in(Easing.cubic));
+  const exit = tween(t, 219.6, 220.2, 0, -1300);
   return (
-    <AbsoluteFill style={{transform: `translateX(${enter}px)`}}>
-      <AbsoluteFill style={{transform: `translateX(${shake}px)`}}>
-        <div style={{position: 'absolute', left: 320, top: 397, width: 710, height: 6,
-          background: '#666'}} />
-        <Pic name="tile" style={{left: 100, top: 290, width: 220}} />
-        <Pic name="facebook-logo" style={{left: 150, top: 340, width: 120}} />
-        {[0, 1, 2].map((i) => (
-          <Pic key={i} name="tile" style={{left: 1030, top: 200 + i * 140, width: 120,
-            filter: 'brightness(.14)'}} />
-        ))}
-        <Pic name="bulb" style={{left: 585, top: 300, width: 110,
-          transform: `scale(${1 + 1.6 * stretch}, ${1 - 0.45 * stretch})`,
-          filter: 'drop-shadow(0 0 30px rgba(255,190,50,.9))'}} />
-        {t > hit - 0.4 && t < hit + 0.5 && (
-          <Pic name="gavel" style={{left: 590, top: 230, width: 460,
-            transformOrigin: '97% 50%', transform: `rotate(${swing}deg)`}} />
-        )}
-      </AbsoluteFill>
-      <Box x={0} y={50} w={1280} h={100} style={{fontSize: 90, fontWeight: 800}}>
-        {Math.round(2004 + 4 * tension)}
-      </Box>
-      <Box x={320} y={520} w={640} h={130} style={{border: '10px solid #b3261e',
-        borderRadius: 16, color: '#b3261e', fontSize: 66, fontWeight: 900,
-        opacity: Math.min(1, stamp), transform: `scale(${3 - 2 * stamp}) rotate(-8deg)`}}>
-        SETTLED · 2008
-      </Box>
+    <AbsoluteFill>
+      {hot && (
+        <div style={{position: 'absolute', inset: -60, background: GRID, transform: shake}} />
+      )}
+      <AbsoluteFill style={{background: '#c40000', opacity: 0.3 * heat}} />
+      {hot && word && (
+        <div style={{...abs(0, 260, 1280, 200), fontSize: 130, fontWeight: 900,
+          transform: `${shake} scale(${pop})`}}>{word.text.trim()}</div>
+      )}
+      {land > 0 && (
+        <div style={{...abs(240, 240, 800, 240), border: '16px solid #a81812',
+          borderRadius: 24, color: '#a81812', fontSize: 150, fontWeight: 900,
+          opacity: land,
+          transform: `translateX(${exit}px) scale(${4 - 3 * land}) rotate(-8deg)`}}>
+          SETTLED
+        </div>
+      )}
     </AbsoluteFill>
   );
 };
 
-export const Origin: React.FC = () => {
-  const {width} = useVideoConfig();
-  return (
-    <AbsoluteFill style={{background: '#000'}}>
-      <div style={{width: 1280, height: 720, position: 'relative', overflow: 'hidden',
-        transform: `scale(${width / 1280})`, transformOrigin: '0 0',
-        fontFamily: 'sans-serif', color: '#111'}}>
-        <svg width="0" height="0">
-          <filter id="goo" colorInterpolationFilters="sRGB">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="14" />
-            <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 26 -12" />
-          </filter>
-        </svg>
-        <Backdrop />
-        <Tile />
-        <Split />
-        <Allege />
-        <Lawsuit />
-      </div>
-    </AbsoluteFill>
-  );
-};
+export const Origin = () => (
+  <AbsoluteFill>
+    <Block />
+    <Accuse />
+    <Lawsuit />
+  </AbsoluteFill>
+);
