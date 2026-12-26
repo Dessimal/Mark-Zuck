@@ -3,6 +3,8 @@ import {AbsoluteFill, Audio, Easing, interpolate, staticFile,
   useCurrentFrame} from 'remotion';
 import {Origin} from './Origin';
 import {Credit} from './Credit';
+import {Ambition} from './Ambition';
+
 
 const FPS = 30;
 const HALF = 0.4; // the overlap is twice this, in seconds
@@ -12,6 +14,7 @@ const START = 190.96; // voiceover time where the video begins
 const SECTIONS = [
   {Scene: Origin, from: START, to: 219.86, enter: 'slide'},
   {Scene: Credit, from: 219.86, to: 240.46, enter: 'slide'},
+{Scene: Ambition, from: 240.46, to: 265.88},
 ];
 
 const END = SECTIONS[SECTIONS.length - 1].to;
