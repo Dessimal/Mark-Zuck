@@ -1,0 +1,10 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {Player} from '@remotion/player';
+import {Origin, ORIGIN_FRAMES} from './Origin';
+
+createRoot(document.getElementById('root')!).render(
+  <Player component={Origin} durationInFrames={ORIGIN_FRAMES}
+    fps={30} compositionWidth={1920} compositionHeight={1080}
+    style={{width: '100%'}} controls clickToPlay />
+);
