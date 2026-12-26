@@ -1,8 +1,15 @@
-
 name: Render Mark-Zuck
 
 on:
   workflow_dispatch:
+    inputs:
+      composition:
+        description: Which video to render
+        type: choice
+        options:
+          - Origin
+          - BlackboxDocumentary
+        default: Origin
 
 jobs:
   render:
@@ -17,18 +24,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install dependencies
         run: npm install
 
-      - name: Render documentary
-        run: npx remotion render src/index.ts BlackboxDocumentary out/blackbox-documentary.mp4
+      - name: Render
+        run: npx remotion render src/index.ts ${{ inputs.composition }} out/${{ inputs.composition }}.mp4
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
         with:
-          name: blackbox-documentary
-          path: out/blackbox-documentary.mp4
+          name: ${{ inputs.composition }}
+          path: out/${{ inputs.composition }}.mp4
           if-no-files-found: error
-          
