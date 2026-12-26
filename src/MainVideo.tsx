@@ -4,7 +4,7 @@ import { Scene } from './Scene';
 import { TIMING } from './timing';
 
 // Set to 'voiceover.mp3' after placing the file in public/. Leave null for a silent timing-preview render.
-const AUDIO_FILE: string | null = null;
+const AUDIO_FILE: mark_voiceover.mp3;
 
 export const MainVideo: React.FC = () => {
   return <AbsoluteFill style={{ background: '#090909' }}>
