@@ -14,7 +14,7 @@ const C = {
 export const Credit = () => {
   const t = useT();
   if (t < 219.8) return null;
-  const film = tween(t, C.hollywood - 1, C.hollywood, 0, 1, OUT);
+    const film = tween(t, 219.8, 221.2, 0, 1, OUT);
   const lift = tween(t, C.beneath, C.beneath + 1);
   const compare = tween(t, C.idea - 0.8, C.idea - 0.1);
   const people = [
@@ -40,7 +40,7 @@ export const Credit = () => {
       <AbsoluteFill style={{background: t >= C.beneath ? GRID : undefined,
         transform: `translateY(${-lift * 760}px)`}}>
         <Pic name="film" style={{position: 'absolute', left: 70, top: 190, width: 540,
-          borderRadius: 24, transform: `translateX(${(1 - film) * -800}px)`}} />
+          borderRadius: 24, transform: `translateX(${(1 - film) * -800}px) scale(${1 + tween(t, 219.8, 226.5, 0, 0.08)})`}} />} />
         <div style={{position: 'absolute', left: 660, top: 250, width: 560, fontSize: 90,
           lineHeight: 1.05, fontWeight: 900, opacity: film,
           transform: `translateX(${(1 - film) * 120}px)`}}>The Social Network</div>
