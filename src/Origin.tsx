@@ -28,7 +28,7 @@ export const GRID =
   'radial-gradient(ellipse 75% 80% at center,#d0d1d3 0%,#aeafb2 45%,#77787b 75%,#3b3c3f 100%)';
 
 export const Pic: React.FC<{name: string; style: React.CSSProperties}> = ({name, style}) => (
-  <Img pauseWhenLoading src={staticFile(`images/${name}.png`)} style={style} />
+  <Img src={staticFile(`images/${name}.png`)} style={style} />
 );
 
 const HIDE_LEGS = true; // set to false after uploading true top-down images
