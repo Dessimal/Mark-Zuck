@@ -3,7 +3,7 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {tween, useT} from './Origin';
 
 // Add 'news2', 'news3', 'ambition' here AFTER uploading each one
-const HAVE = ['money', 'papers'];
+const HAVE = ['money', 'papers', 'news2', 'news3', 'ambition'];
 
 const LEFT = 'polygon(0 0,52% 0,47% 15%,53% 30%,46% 45%,54% 60%,48% 75%,52% 90%,49% 100%,0 100%)';
 const RIGHT = 'polygon(52% 0,100% 0,100% 100%,49% 100%,52% 90%,48% 75%,54% 60%,46% 45%,53% 30%,47% 15%)';
@@ -47,7 +47,7 @@ export const Ambition: React.FC = () => {
       {pic('news3', 640, 360 - newsOut * 800, 500, -2,
         move(253.4), 1.3 - move(253.4) * 0.3)}
 
-      {pic('ambition', 640, 1100 - move(256.4, 1.4) * 700, 960, 0,
+            {pic('ambition', 640, 1100 - move(256.4, 1.4) * 700, 620, 0,
         1, 1 + move(261.5, 4) * 0.08)}
 
       {[
