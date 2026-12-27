@@ -62,7 +62,6 @@ export const Video = () => {
       {/* Voiceover */}
       <Audio
         src={staticFile('mark_voiceover.mp3')}
-        pauseWhenBuffering
         startFrom={Math.round(VIDEO_START * FPS)}
       />
 
