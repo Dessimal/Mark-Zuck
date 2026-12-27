@@ -34,7 +34,7 @@ export const Pic: React.FC<{name: string; style: React.CSSProperties}> = ({name,
 const HIDE_LEGS = true; // set to false after uploading true top-down images
 
 const C = {
-  split: cue(/before/i, 193, 193.5),
+    split: cue(/before/i, 193, 193.5) - 0.25,
   cameron: cue(/cameron/i, 193.4, 196),
   tyler: cue(/tyler/i, 193.4, 197.5),
   divya: cue(/divya/i, 193.4, 199),
@@ -53,9 +53,13 @@ const abs = (x: number, y: number, w: number, h: number): React.CSSProperties =>
 const Block = () => {
   const t = useT();
   if (t > C.allege + 0.4) return null;
-  const rise = tween(t, VIDEO_START, VIDEO_START + 1.5, 620, 0, OUT);
-  const zoomIn = tween(t, VIDEO_START + 1, C.split, 1, 1.3);
-  const settleBack = tween(t, C.split, C.split + 1, 0, 0.3);
+    // fast start, long soft landing
+  const rise = tween(t, VIDEO_START, VIDEO_START + 2.2, 620, 0, Easing.bezier(0.1, 0.6, 0.2, 1));
+  // zoom begins before the rise ends, and carries into the split
+  const zoomIn = tween(t, VIDEO_START + 1.2, C.split + 0.7, 1, 1.35, Easing.bezier(0.45, 0, 0.55, 1));
+  // pull back, then keep drifting so it never freezes
+  const settleBack = tween(t, C.split + 0.2, C.split + 1.6, 0, 0.35) -
+    tween(t, C.split + 1, C.connectU + 0.8, 0, 0.08, Easing.linear);
   const zoomOut = tween(t, C.connectU + 0.6, C.allege + 0.4, 0, 0.55);
   const fade = tween(t, C.allege - 0.3, C.allege + 0.4, 1, 0);
   const open = tween(t, C.split, C.split + 1);
