@@ -28,7 +28,7 @@ export const Ambition: React.FC = () => {
   const aside = HAVE.includes('news2') ? move(251.1) : 0;
 
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{transform: `scale(${1 + (t - 240) * 0.004})`}}>
       {[LEFT, RIGHT].map((clip, i) => {
         const d = i ? 1 : -1;
         return (
