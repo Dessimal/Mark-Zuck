@@ -34,12 +34,14 @@ export const Pic: React.FC<{name: string; style: React.CSSProperties}> = ({name,
 const HIDE_LEGS = true; // set to false after uploading true top-down images
 
 const C = {
-    split: cue(/before/i, 193, 193.5) - 0.25,
-  cameron: cue(/cameron/i, 193.4, 196),
-  tyler: cue(/tyler/i, 193.4, 197.5),
-  divya: cue(/divya/i, 193.4, 199),
-  harvard: cue(/harvard/i, 199, 202.5),
-  connectU: cue(/connect\s?u/i, 201, 204.4),
+  before: cue(/before/i, 193, 193.46),
+  split: cue(/harvard/i, 195.5, 196.56),
+  cameron: cue(/cameron/i, 193.4, 197.14),
+  tyler: cue(/tyler/i, 193.4, 198.54),
+  divya: cue(/divya/i, 193.4, 199.54),
+  harvard: cue(/harvard/i, 201, 202.66),
+  known: cue(/known/i, 202, 204.24),
+  connectU: cue(/connect\s?u/i, 201, 204.72),
   allege: cue(/they/i, 205.5, 206.14),
   dispute: cue(/zuckerberg/i, 212.5, 213.04),
   lawsuit: cue(/dispute/i, 214.6, 215.16),
@@ -53,31 +55,30 @@ const abs = (x: number, y: number, w: number, h: number): React.CSSProperties =>
 const Block = () => {
   const t = useT();
   if (t > C.allege + 0.4) return null;
-    // fast start, long soft landing
-  const rise = tween(t, VIDEO_START, VIDEO_START + 2.2, 620, 0, Easing.bezier(0.1, 0.6, 0.2, 1));
-  // zoom begins before the rise ends, and carries into the split
-  const zoomIn = tween(t, VIDEO_START + 1.2, C.split + 0.7, 1, 1.35, Easing.bezier(0.45, 0, 0.55, 1));
-  // pull back, then keep drifting so it never freezes
-  const settleBack = tween(t, C.split + 0.2, C.split + 1.6, 0, 0.35) -
-    tween(t, C.split + 1, C.connectU + 0.8, 0, 0.08, Easing.linear);
+  const rise = tween(t, VIDEO_START, C.before + 1.2, 620, 0, Easing.bezier(0.1, 0.6, 0.2, 1));
+  const zoomIn = tween(t, C.before, C.split + 0.5, 1, 1.3, Easing.bezier(0.4, 0, 0.6, 1));
+  const pullBack = tween(t, C.split, C.split + 0.8, 0, 0.3) -
+    tween(t, C.split + 0.8, C.connectU, 0, 0.08, Easing.linear);
   const zoomOut = tween(t, C.connectU + 0.6, C.allege + 0.4, 0, 0.55);
   const fade = tween(t, C.allege - 0.3, C.allege + 0.4, 1, 0);
-  const open = tween(t, C.split, C.split + 1);
-  const join = spring({frame: (t - C.harvard + 0.2) * FPS, fps: FPS,
-    config: {damping: 9, stiffness: 130}});
-  const spin = tween(t, C.connectU - 0.2, C.connectU + 0.6, 0, 180);
-  const names = ['Cameron Winklevoss', 'Tyler Winklevoss', 'Divya Narendra'];
-  const times = [C.cameron, C.tyler, C.divya];
+  const open = tween(t, C.split, C.split + 0.6);
+  const join = tween(t, C.harvard - 0.45, C.harvard + 0.05);
+  const spin = tween(t, C.known, C.known + 0.8, 0, 180);
+  const people = [
+    {img: 'cameron', name: 'Cameron Winklevoss', at: C.cameron},
+    {img: 'tyler', name: 'Tyler Winklevoss', at: C.tyler},
+    {img: 'divya', name: 'Divya Narendra', at: C.divya},
+  ];
   const mix = (a: number, b: number, p: number) => a + (b - a) * p;
-  const card = t > C.harvard + 0.6;
-  const gooey = (t < C.split + 1.1) || (t > C.harvard - 0.2);
+  const card = join >= 1;
+  const gooey = t < C.split + 0.7 || join > 0;
   const face: React.CSSProperties = {...abs(0, 0, 720, 380), background: '#111',
     borderRadius: 30, color: '#fff', fontSize: 64, fontWeight: 900,
     backfaceVisibility: 'hidden'};
 
   return (
     <AbsoluteFill style={{opacity: fade,
-      transform: `translateY(${rise}px) scale(${zoomIn - settleBack - zoomOut})`,
+      transform: `translateY(${rise}px) scale(${zoomIn - pullBack - zoomOut})`,
       filter: 'drop-shadow(0 30px 30px rgba(0,0,0,.35))'}}>
       {t < C.split && (
         <div style={abs(460, 180, 360, 360)}>
@@ -88,8 +89,8 @@ const Block = () => {
       {t >= C.split && !card && (
         <>
           <AbsoluteFill style={{filter: gooey ? 'url(#goo)' : undefined}}>
-            {names.map((n, i) => (
-              <div key={n} style={{
+            {people.map((p, i) => (
+              <div key={p.img} style={{
                 ...abs(mix(mix(460 + 120 * i, 130 + 360 * i, open), 280 + 240 * i, join),
                   mix(mix(180, 210, open), 170, join),
                   mix(mix(121, 300, open), 241, join),
@@ -97,13 +98,23 @@ const Block = () => {
                 background: '#111', borderRadius: 30}} />
             ))}
           </AbsoluteFill>
-          {join < 0.05 && names.map((n, i) => {
-            const f = tween(t, times[i] - 0.15, times[i] + 0.25);
+          {join < 0.15 && people.map((p, i) => {
+            const f = tween(t, p.at - 0.2, p.at + 0.2);
             return (
-              <div key={n} style={{...abs(130 + 360 * i, 210, 300, 300), color: '#fff',
-                opacity: open, fontWeight: 900, fontSize: f < 0.5 ? 170 : 40,
+              <div key={p.img} style={{...abs(130 + 360 * i, 210, 300, 300),
+                color: '#fff', fontSize: 170, fontWeight: 900,
+                borderRadius: 30, overflow: 'hidden',
+                opacity: open * (1 - join / 0.15),
                 transform: `scaleX(${Math.abs(1 - 2 * f)})`}}>
-                {f < 0.5 ? '?' : n}
+                {f < 0.5 ? '?' : (
+                  <>
+                    <Pic name={p.img} style={{width: 300, height: 300}} />
+                    <div style={{position: 'absolute', bottom: 0, width: '100%',
+                      padding: '8px 0', fontSize: 26, background: 'rgba(0,0,0,.75)'}}>
+                      {p.name}
+                    </div>
+                  </>
+                )}
               </div>
             );
           })}
@@ -121,6 +132,8 @@ const Block = () => {
     </AbsoluteFill>
   );
 };
+
+
 
 const Accuse = () => {
   const t = useT();
