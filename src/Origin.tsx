@@ -168,14 +168,15 @@ const Accuse = () => {
   );
 };
 
+
 const Lawsuit = () => {
   const t = useT();
   if (t < C.lawsuit || t > 220.2) return null;
   const hot = t < C.settle;
   const span = C.settle - C.lawsuit;
   const u = Math.min(t - C.lawsuit, span);
-  const build = (u / span) ** 2; // slow start, strongest at "settlement"
-  const phase = 14 * u + (41 * u * u) / (2 * span); // shake speeds up too
+  const build = (u / span) ** 2;
+  const phase = 14 * u + (41 * u * u) / (2 * span);
   const amp = 28 * build;
   const shake = `translate(${Math.sin(phase) * amp}px,${Math.cos(phase * 0.77) * amp * 0.6}px) ` +
     `rotate(${Math.sin(phase * 0.64) * amp * 0.12}deg)`;
@@ -183,8 +184,10 @@ const Lawsuit = () => {
   const word = between(C.lawsuit - 0.05, C.settle - 0.05)
     .filter((w) => w.startMs / 1000 <= t).pop();
   const pop = word ? tween(t, word.startMs / 1000, word.startMs / 1000 + 0.3, 1.25, 1, OUT) : 1;
-  const land = tween(t, C.settle - 0.15, C.settle, 0, 1, Easing.in(Easing.cubic));
-  const exit = tween(t, 219.6, 220.2, 0, -1300);
+  // frame 18 of the sheet is the impact
+  const frame = Math.floor((t - (C.settle - 18 / FPS)) * FPS);
+  const showStamp = frame >= 0 && frame < 40;
+  const exit = tween(t, 219.8, 220.2, 0, -1300);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: '#c40000', opacity: red}} />
@@ -192,18 +195,26 @@ const Lawsuit = () => {
         <div style={{...abs(0, 260, 1280, 200), fontSize: 130, fontWeight: 900,
           transform: `${shake} scale(${pop})`}}>{word.text.trim()}</div>
       )}
-      {land > 0 && (
+      {!hot && (
         <div style={{...abs(240, 240, 800, 240), border: '16px solid #a81812',
           borderRadius: 24, color: '#a81812', fontSize: 150, fontWeight: 900,
-          opacity: land,
-          transform: `translateX(${exit}px) scale(${4 - 3 * land}) rotate(-8deg)`}}>
+          transform: `translateX(${exit}px) rotate(-8deg)`}}>
           SETTLED
         </div>
       )}
+      {/* always mounted so the image is loaded before the stamp drops */}
+      <div style={{position: 'absolute', left: 271, top: 0, width: 741, height: 530,
+        overflow: 'hidden', opacity: showStamp ? 1 : 0,
+        transformOrigin: '369px 340px', transform: 'translateY(20px) scale(1.85)',
+        filter: 'drop-shadow(0 18px 14px rgba(0,0,0,.4))'}}>
+        <Img src={staticFile('images/stamp.webp')}
+          style={{position: 'absolute', width: 5928, height: 2650, maxWidth: 'none',
+            left: -741 * (Math.max(0, frame) % 8),
+            top: -530 * Math.floor(Math.min(39, Math.max(0, frame)) / 8)}} />
+      </div>
     </AbsoluteFill>
   );
 };
-
 
     
 export const Origin = () => (
