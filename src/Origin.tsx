@@ -133,41 +133,34 @@ const Block = () => {
   );
 };
 
-
-
 const Accuse = () => {
   const t = useT();
   if (t < C.allege - 0.5 || t >= C.lawsuit) return null;
   const scale = tween(t, C.allege - 0.5, C.allege + 1, 2.4, 1.08, OUT) -
     tween(t, C.allege + 1, C.lawsuit, 0, 0.08);
+  const room = tween(t, C.dispute - 0.4, C.dispute + 0.2);
   const figures = [
-    {n: 'hoodie', x: 640, y: 370, w: 210, r: 0, cut: 66},
-    {n: 'pointer', x: 640, y: 100, w: 140, r: 180, cut: 52},
-    {n: 'pointer', x: 330, y: 570, w: 140, r: 60, cut: 52},
-    {n: 'pointer', x: 950, y: 570, w: 140, r: -60, cut: 52},
+    {n: 'hoodie', x: 640, y: 370, w: 210, r: 0},
+    {n: 'pointer', x: 640, y: 100, w: 140, r: 180},
+    {n: 'pointer', x: 330, y: 570, w: 140, r: 60},
+    {n: 'pointer', x: 950, y: 570, w: 140, r: -60},
   ];
-  const dim = tween(t, C.dispute - 0.3, C.dispute);
-  const out = tween(t, C.lawsuit - 0.25, C.lawsuit, 1, 0);
   return (
-    <AbsoluteFill style={{opacity: tween(t, C.allege - 0.5, C.allege) * out}}>
-      <AbsoluteFill style={{transform: `scale(${scale})`, opacity: 1 - 0.85 * dim}}>
-        {figures.map((f, i) => {
-          const mask = HIDE_LEGS
-            ? `linear-gradient(#000 ${f.cut}%,transparent ${f.cut + 8}%)` : undefined;
-          return (
-            <div key={i} style={abs(f.x - 250, f.y - 250, 500, 500)}>
-              <Pic name={f.n} style={{width: f.w, transform: `rotate(${f.r}deg)`,
-                WebkitMaskImage: mask, maskImage: mask}} />
-            </div>
-          );
-        })}
+    <AbsoluteFill>
+      <AbsoluteFill style={{transform:
+        `translateY(${-55 * room}px) scale(${scale * (1 - 0.22 * room)})`}}>
+        {figures.map((f, i) => (
+          <div key={i} style={abs(f.x - 250, f.y - 250, 500, 500)}>
+            <Pic name={f.n} style={{width: f.w, transform: `rotate(${f.r}deg)`}} />
+          </div>
+        ))}
       </AbsoluteFill>
-      <div style={{...abs(0, 280, 1280, 160), gap: 20, fontSize: 64, fontWeight: 900}}>
+      <div style={{...abs(0, 605, 1280, 90), gap: 14, fontSize: 52, fontWeight: 900}}>
         {between(C.dispute - 0.1, C.lawsuit - 0.2).map((w) => {
           const p = tween(t, w.startMs / 1000, w.startMs / 1000 + 0.3, 0, 1, OUT);
           return (
             <span key={w.startMs} style={{opacity: p,
-              transform: `translateY(${(1 - p) * 60}px)`}}>{w.text.trim()}</span>
+              transform: `translateY(${(1 - p) * 40}px)`}}>{w.text.trim()}</span>
           );
         })}
       </div>
@@ -179,21 +172,22 @@ const Lawsuit = () => {
   const t = useT();
   if (t < C.lawsuit || t > 220.2) return null;
   const hot = t < C.settle;
-  const heat = hot ? tween(t, C.lawsuit, C.lawsuit + 0.4) : 0;
-  const amp = heat * tween(t, C.lawsuit, C.settle, 6, 22);
-  const shake = `translate(${Math.sin(t * 61) * amp}px,${Math.cos(t * 47) * amp * 0.6}px) ` +
-    `rotate(${Math.sin(t * 39) * amp * 0.06}deg)`;
+  const span = C.settle - C.lawsuit;
+  const u = Math.min(t - C.lawsuit, span);
+  const build = (u / span) ** 2; // slow start, strongest at "settlement"
+  const phase = 14 * u + (41 * u * u) / (2 * span); // shake speeds up too
+  const amp = 28 * build;
+  const shake = `translate(${Math.sin(phase) * amp}px,${Math.cos(phase * 0.77) * amp * 0.6}px) ` +
+    `rotate(${Math.sin(phase * 0.64) * amp * 0.12}deg)`;
+  const red = hot ? 0.08 + 0.37 * build : tween(t, C.settle, C.settle + 0.4, 0.45, 0);
   const word = between(C.lawsuit - 0.05, C.settle - 0.05)
     .filter((w) => w.startMs / 1000 <= t).pop();
-  const pop = word ? tween(t, word.startMs / 1000, word.startMs / 1000 + 0.18, 1.5, 1, OUT) : 1;
+  const pop = word ? tween(t, word.startMs / 1000, word.startMs / 1000 + 0.3, 1.25, 1, OUT) : 1;
   const land = tween(t, C.settle - 0.15, C.settle, 0, 1, Easing.in(Easing.cubic));
   const exit = tween(t, 219.6, 220.2, 0, -1300);
   return (
     <AbsoluteFill>
-      {hot && (
-        <div style={{position: 'absolute', inset: -60, background: GRID, transform: shake}} />
-      )}
-      <AbsoluteFill style={{background: '#c40000', opacity: 0.3 * heat}} />
+      <AbsoluteFill style={{background: '#c40000', opacity: red}} />
       {hot && word && (
         <div style={{...abs(0, 260, 1280, 200), fontSize: 130, fontWeight: 900,
           transform: `${shake} scale(${pop})`}}>{word.text.trim()}</div>
@@ -210,6 +204,8 @@ const Lawsuit = () => {
   );
 };
 
+
+    
 export const Origin = () => (
   <AbsoluteFill>
     <Block />
