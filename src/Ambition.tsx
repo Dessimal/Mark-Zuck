@@ -1,68 +1,43 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {tween, useT} from './Origin';
+import {AbsoluteFill, Easing, Img, staticFile} from 'remotion';
+import {cue, GRID, OUT, tween, useT} from './Origin';
 
-// Add 'news2', 'news3', 'ambition' here AFTER uploading each one
-const HAVE = ['money', 'papers', 'news2', 'news3', 'ambition'];
-
-const LEFT = 'polygon(0 0,52% 0,47% 15%,53% 30%,46% 45%,54% 60%,48% 75%,52% 90%,49% 100%,0 100%)';
-const RIGHT = 'polygon(52% 0,100% 0,100% 100%,49% 100%,52% 90%,48% 75%,54% 60%,46% 45%,53% 30%,47% 15%)';
+const C = {
+  mark: cue(/zuckerberg/i, 256, 256.52),
+  build: cue(/you/i, 259.4, 259.8),
+  leave: cue(/leave/i, 261.5, 262.3),
+};
+const src = (f: string) => staticFile(`images/${f}`);
 
 export const Ambition: React.FC = () => {
   const t = useT();
-  const move = (at: number, dur = 0.8) => tween(t, at, at + dur);
-
-  const pic = (name: string, x: number, y: number, w: number, rot: number,
-    opacity: number, scale = 1, clip?: string) =>
-    HAVE.includes(name) ? (
-      <div style={{position: 'absolute', left: x, top: y, width: w, opacity,
-        transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${scale})`,
-        filter: 'drop-shadow(0 25px 30px rgba(0,0,0,.4))'}}>
-        <Img src={staticFile(`images/${name}.png`)}
-          style={{width: '100%', display: 'block', clipPath: clip}} />
-      </div>
-    ) : null;
-
-  const tear = move(248.4, 1);
-  const newsOut = move(256.1);
-  const aside = HAVE.includes('news2') ? move(251.1) : 0;
-
+  const markIn = tween(t, C.mark - 0.3, C.mark + 0.9, 0, 1, OUT);
+  const markOut = tween(t, C.build - 0.2, C.build + 0.8);
+  const towerIn = tween(t, C.build - 0.2, C.build + 0.9, 0, 1, OUT);
+  const tiltUp = tween(t, C.build + 0.9, C.leave - 0.3);
+  const away = tween(t, C.leave - 0.3, C.leave + 1.2);
+  const she = tween(t, C.leave - 0.3, C.leave + 1.6, 0, 1, OUT);
   return (
-    <AbsoluteFill style={{transform: `scale(${1 + (t - 240) * 0.004})`}}>
-      {[LEFT, RIGHT].map((clip, i) => {
-        const d = i ? 1 : -1;
-        return (
-          <React.Fragment key={clip}>
-            {pic('money', 640 + d * tear * 180,
-              360 + (1 - move(240.3, 1)) * 600 + move(249.1) * 700,
-              704, d * tear * 9, 1, 1, clip)}
-          </React.Fragment>
-        );
-      })}
-
-      {pic('papers', 640 - aside * 270 - newsOut * 900, 360, 520, -4,
-        move(249.1), 1.3 - move(249.1) * 0.3)}
-      {pic('news2', 900 + newsOut * 900, 380, 460, 8,
-        move(251.1), 1.3 - move(251.1) * 0.3)}
-      {pic('news3', 640, 360 - newsOut * 800, 500, -2,
-        move(253.4), 1.3 - move(253.4) * 0.3)}
-
-            {pic('ambition', 640, 1100 - move(256.4, 1.4) * 700, 620, 0,
-        1, 1 + move(261.5, 4) * 0.08)}
-
-      {[
-        {word: 'CHEATED', x: 280, y: 200, at: 263.4, r: -6},
-        {word: 'OVERLOOKED', x: 940, y: 200, at: 264.4, r: 6},
-        {word: 'BETRAYED', x: 640, y: 580, at: 265.35, r: -4},
-      ].map((s) => (
-        <div key={s.word} style={{position: 'absolute', left: s.x, top: s.y,
-          transform: `translate(-50%,-50%) rotate(${s.r}deg) scale(${2 - move(s.at, 0.35)})`,
-          opacity: move(s.at, 0.35), fontSize: 80, fontWeight: 900, color: '#a11',
-          border: '8px solid #a11', padding: '4px 24px',
-          background: 'rgba(255,255,255,.85)'}}>
-          {s.word}
-        </div>
-      ))}
+    <AbsoluteFill>
+      <AbsoluteFill style={{transform: `scale(${1 + 0.1 * away})`,
+        filter: away ? `blur(${7 * away}px) brightness(${1 - 0.65 * away})` : undefined}}>
+        <AbsoluteFill style={{background: GRID, opacity: away}} />
+        <Img src={src('mark.png')} style={{position: 'absolute', left: 192, top: 18, width: 896,
+          opacity: 1 - markOut,
+          transform: `translateX(${(1 - markIn) * -1200 + markOut * 500}px) ` +
+            `scale(${1 + tween(t, C.mark, C.build, 0, 0.05, Easing.linear)})`}} />
+        <Img src={src('tower.png')} style={{position: 'absolute', left: -60, top: 0,
+          width: 1400, maxWidth: 'none',
+          transform: `translate(${(1 - towerIn) * -1500}px,${-1000 * (1 - tiltUp)}px)`}} />
+      </AbsoluteFill>
+      {/* she arrives from behind the camera */}
+      <AbsoluteFill style={{perspective: 900}}>
+        <Img src={src('woman.png')} style={{position: 'absolute', left: 400, top: 12, width: 480,
+          transformOrigin: '50% 30%',
+          opacity: tween(t, C.leave - 0.3, C.leave + 0.2),
+          filter: `blur(${18 * (1 - she)}px)`,
+          transform: `translateZ(${820 * (1 - she) + tween(t, C.leave + 1.6, 266.6, 0, 70)}px)`}} />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
