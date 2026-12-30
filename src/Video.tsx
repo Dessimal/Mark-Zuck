@@ -10,7 +10,8 @@ const SECTIONS = [
   {Scene: Origin, from: VIDEO_START, to: 221.5},
   {Scene: Credit, from: 219.8, to: 240.46},
   {Scene: Stakes, from: 240.06, to: 256.7},
-  {Scene: Ambition, from: 256.1, to: 266.6},
+    {Scene: Ambition, from: 240.06, to: 266.8},
+  {Scene: Growth, from: 266.2, to: 340.1},
 ];
 
 const END = SECTIONS[SECTIONS.length - 1].to;
