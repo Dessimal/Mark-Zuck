@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useVideoConfig} from 'remotion';
 import {Stakes} from './Stakes';
+import {Growth} from './Growth';
 import {Ambition} from './Ambition';
 import {Credit} from './Credit';
 import {FPS, GRID, Origin, useT, VIDEO_START} from './Origin';
