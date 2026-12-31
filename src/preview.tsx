@@ -44,6 +44,12 @@ const Preview = () => {
         ref={player}
         component={Video}
         inputProps={{silent: true}}
+                errorFallback={({error}) => (
+          <pre style={{color: '#ff6b6b', background: '#1a0000', padding: 40,
+            fontSize: 56, whiteSpace: 'pre-wrap', wordBreak: 'break-word'}}>
+            {error.message}
+          </pre>
+        )}
         durationInFrames={VIDEO_FRAMES}
         fps={30}
         compositionWidth={1920}
