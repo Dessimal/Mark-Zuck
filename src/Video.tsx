@@ -14,6 +14,14 @@ const SECTIONS = [
     {Scene: Ambition, from: 240.06, to: 266.8},
   {Scene: Growth, from: 266.2, to: 340.1},
 ];
+  {Scene: Privacy, from: 339.7, to: 435.1},
+
+  {Scene: Moderation, from: 435.1, to: 532.3},
+
+  {Scene: Courts, from: 532.1, to: 646.1},
+
+
+
 
 const END = SECTIONS[SECTIONS.length - 1].to;
 
