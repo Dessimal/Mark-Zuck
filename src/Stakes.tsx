@@ -26,7 +26,7 @@ const strip = (i: number, bend: number): React.ReactNode => {
     <div style={{position: 'absolute', left: 0, top: 0, width: 31, height: 180,
       overflow: 'hidden', backfaceVisibility: 'hidden',
       transform: back ? 'rotateY(180deg)' : undefined}}>
-      <Img src={src('note.png')} style={{position: 'absolute', left: -x, top: 0,
+      <Img src={src('money.png')} style={{position: 'absolute', left: -x, top: 0,
         width: 420, height: 180, maxWidth: 'none'}} />
     </div>
   );
