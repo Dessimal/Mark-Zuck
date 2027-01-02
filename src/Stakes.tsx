@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, staticFile} from 'remotion';
-import {between, cue, FPS, GRID, OUT, tween, useT} from './Origin';
+import {cue, FPS, GRID, OUT, tween, useT} from './Origin';
+import {Line, Smoke} from './theme';
 
 const C = {
   worth: cue(/worth/i, 241, 242.8),
@@ -43,21 +44,12 @@ const strip = (i: number, bend: number): React.ReactNode => {
 
 const Money = () => {
   const t = useT();
-  const grow = tween(t, 240.3, 241.9);
+  const grow = tween(t, 240.1, 241.4, 0, 1, OUT) * (1 + (t - 240) * 0.025);
   const apart = tween(t, C.worth - 0.3, C.worth + 0.8);
   const cross = tween(t, C.stakes - 0.8, C.stakes + 0.5);
-  const count = Math.round(tween(t, C.worth, C.stakes - 0.5, 1, 60, Easing.linear));
   const mid = Math.sin(cross * Math.PI);
   return (
     <div style={{...full, perspective: 1100}}>
-      <div style={{position: 'absolute', top: 310, width: 1280, textAlign: 'center',
-        fontSize: 80, fontWeight: 900, opacity: cross < 0.5 ? apart : 0}}>
-        ${count}0 BILLION
-      </div>
-      <div style={{position: 'absolute', top: 290, width: 1280, textAlign: 'center',
-        fontSize: 56, lineHeight: 1.2, fontWeight: 900, opacity: cross >= 0.5 ? 1 : 0}}>
-        And when the<br />stakes are high
-      </div>
       {[-1, 1].map((d) => {
         const x = d * (60 * (1 - apart) + 475 * apart) * (1 - 2 * cross);
         const scale = grow * (1 - 0.28 * apart * (1 - mid) + 1.7 * mid);
@@ -123,15 +115,18 @@ const Under = () => {
   const first = tween(t, C.dis - 0.5, C.dis - 0.1, 1, 0);
   const second = tween(t, C.dis - 0.1, C.dis + 0.3) * tween(t, C.person - 0.3, C.person, 1, 0);
   const news = tween(t, C.person - 0.3, C.person + 0.2);
-  const word = between(C.person - 0.05, 256.2)
-    .filter((w) => w.startMs / 1000 <= t).pop();
-  const at = word ? word.startMs / 1000 : 0;
-  const text: React.CSSProperties = {position: 'absolute', top: 320, width: 1280,
-    textAlign: 'center', color: '#fff', fontSize: 66, fontWeight: 900};
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      <div style={{...text, opacity: first}}>Friendships can collapse</div>
-      <div style={{...text, opacity: second}}>Disagreements become lawsuits</div>
+      {[{at: C.dis - 1.6, o: first, s: 'Friendships can *collapse*'},
+        {at: C.dis - 0.1, o: second, s: 'Disputes become *lawsuits*'}].map((l) => l.o > 0 && t >= l.at && (
+        <AbsoluteFill key={l.s} style={{opacity: l.o}}>
+          <Smoke at={l.at} />
+          <AbsoluteFill style={{justifyContent: 'center', transform:
+            `translateY(${(1 - tween(t, l.at, l.at + 1.2, 0, 1, OUT)) * 160}px) scale(${1 + (t - l.at) * 0.03})`}}>
+            <Line text={l.s} at={l.at} dark />
+          </AbsoluteFill>
+        </AbsoluteFill>
+      ))}
       <AbsoluteFill style={{opacity: news}}>
         {Array.from({length: 14}, (_, i) => {
           const dur = 2.1 + (i % 5) * 0.25;
@@ -144,13 +139,6 @@ const Under = () => {
           );
         })}
         <AbsoluteFill style={{background: 'rgba(0,0,0,.5)'}} />
-        {word && (
-          <div style={{...text, top: 290, fontSize: 120,
-            textShadow: '0 4px 18px rgba(0,0,0,.8)',
-            transform: `scale(${tween(t, at, at + 0.18, 0.8, 1, OUT)})`}}>
-            {word.text.trim()}
-          </div>
-        )}
       </AbsoluteFill>
     </AbsoluteFill>
   );
