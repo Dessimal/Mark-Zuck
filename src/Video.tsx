@@ -7,17 +7,18 @@ import {Credit} from './Credit';
 import {Privacy} from './Privacy';
 import {Moderation} from './Moderation';
 import {Courts} from './Courts';
+import {FONT} from './theme';
 import {FPS, GRID, Origin, useT, VIDEO_START} from './Origin';
 
 // Timeline sections. Small overlaps allow transitions between scenes.
 const SECTIONS = [
   {Scene: Origin, from: VIDEO_START, to: 221.5},
-  {Scene: Credit, from: 219.8, to: 240.46},
+  {Scene: Credit, from: 219.8, to: 241.2},
   {Scene: Stakes, from: 240.06, to: 256.7},
-  {Scene: Ambition, from: 240.06, to: 266.8},
-  {Scene: Growth, from: 266.2, to: 340.1},
-  {Scene: Privacy, from: 339.7, to: 435.1},
-  {Scene: Moderation, from: 435.1, to: 532.3},
+  {Scene: Ambition, from: 256.1, to: 267.4},
+  {Scene: Growth, from: 266.4, to: 340.9},
+  {Scene: Privacy, from: 339.9, to: 436.4},
+  {Scene: Moderation, from: 435.4, to: 533.2},
   {Scene: Courts, from: 532.1, to: 646.1},
 ];
 
@@ -51,7 +52,7 @@ export const Video = ({silent}: {silent?: boolean}) => {
       {/* 1280 x 720 layout canvas, scaled up to the 1920 x 1080 composition */}
       <div style={{position: 'absolute', top: 0, left: 0, width: 1280, height: 720,
         overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: 'top left',
-        fontFamily: 'sans-serif', color: '#111'}}>
+        fontFamily: FONT, color: '#111'}}>
         <svg width="0" height="0" style={{position: 'absolute'}}>
           <filter id="goo" colorInterpolationFilters="sRGB">
             <feGaussianBlur in="SourceGraphic" stdDeviation="14" />
