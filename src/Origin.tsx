@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, spring, staticFile,
   useCurrentFrame} from 'remotion';
 import captions from './captions.json';
+import {BLACK, clean, Doodle, FONT, RED, YELLOW} from './theme';
 
 export const FPS = 30;
 export const VIDEO_START = 190.96;
@@ -73,12 +74,12 @@ const Block = () => {
   const card = join >= 1;
   const gooey = t < C.split + 0.7 || join > 0;
   const face: React.CSSProperties = {...abs(0, 0, 720, 380), background: '#111',
-    borderRadius: 30, color: '#fff', fontSize: 64, fontWeight: 900,
+    borderRadius: 30, color: '#fff', fontSize: 72, fontFamily: FONT,
     backfaceVisibility: 'hidden'};
 
   return (
     <AbsoluteFill style={{opacity: fade,
-      transform: `translateY(${rise}px) scale(${zoomIn - pullBack - zoomOut})`,
+      transform: `translateY(${rise}px) scale(${(zoomIn - pullBack - zoomOut) * (1 + (t - VIDEO_START) * 0.007)})`,
       filter: 'drop-shadow(0 30px 30px rgba(0,0,0,.35))'}}>
       {t < C.split && (
         <div style={abs(460, 180, 360, 360)}>
@@ -106,13 +107,9 @@ const Block = () => {
                 borderRadius: 30, overflow: 'hidden',
                 opacity: open * (1 - join / 0.15),
                 transform: `scaleX(${Math.abs(1 - 2 * f)})`}}>
-                {f < 0.5 ? '?' : (
+                {f < 0.5 ? null : (
                   <>
                     <Pic name={p.img} style={{width: 300, height: 300}} />
-                    <div style={{position: 'absolute', bottom: 0, width: '100%',
-                      padding: '8px 0', fontSize: 26, background: 'rgba(0,0,0,.75)'}}>
-                      {p.name}
-                    </div>
                   </>
                 )}
               </div>
@@ -124,8 +121,8 @@ const Block = () => {
         <div style={{...abs(280, 170, 720, 380), perspective: 1400}}>
           <div style={{position: 'relative', width: 720, height: 380,
             transformStyle: 'preserve-3d', transform: `rotateY(${spin}deg)`}}>
-            <div style={face}>HarvardConnection</div>
-            <div style={{...face, transform: 'rotateY(180deg)'}}>ConnectU</div>
+            <div style={face}>HARVARD<span style={{color: YELLOW, whiteSpace: 'pre'}}> CONNECTION</span></div>
+            <div style={{...face, transform: 'rotateY(180deg)'}}><span style={{color: YELLOW}}>CONNECTU</span></div>
           </div>
         </div>
       )}
@@ -150,20 +147,14 @@ const Accuse = () => {
       <AbsoluteFill style={{transform:
         `translateY(${-55 * room}px) scale(${scale * (1 - 0.22 * room)})`}}>
         {figures.map((f, i) => (
-          <div key={i} style={abs(f.x - 250, f.y - 250, 500, 500)}>
+          <div key={i} style={{...abs(f.x - 250, f.y - 250, 500, 500), transform: i === 0
+            ? `scale(${1 + (t - C.allege) * 0.012})`
+            : `translate(${Math.sin((t - C.allege) * 0.9 + i * 2) * 34}px,${Math.cos((t - C.allege) * 0.9 + i * 2) * 26}px)`}}>
             <Pic name={f.n} style={{width: f.w, transform: `rotate(${f.r}deg)`}} />
           </div>
         ))}
       </AbsoluteFill>
-      <div style={{...abs(0, 605, 1280, 90), gap: 14, fontSize: 52, fontWeight: 900}}>
-        {between(C.dispute - 0.1, C.lawsuit - 0.2).map((w) => {
-          const p = tween(t, w.startMs / 1000, w.startMs / 1000 + 0.3, 0, 1, OUT);
-          return (
-            <span key={w.startMs} style={{opacity: p,
-              transform: `translateY(${(1 - p) * 40}px)`}}>{w.text.trim()}</span>
-          );
-        })}
-      </div>
+      <Doodle kind="circle" at={C.dispute - 0.4} x={640} y={370 - 55 * room} s={330} />
     </AbsoluteFill>
   );
 };
@@ -190,14 +181,14 @@ const Lawsuit = () => {
   const exit = tween(t, 219.8, 220.2, 0, -1300);
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{background: '#c40000', opacity: red}} />
+      <AbsoluteFill style={{background: RED, opacity: red}} />
       {hot && word && (
-        <div style={{...abs(0, 260, 1280, 200), fontSize: 130, fontWeight: 900,
-          transform: `${shake} scale(${pop})`}}>{word.text.trim()}</div>
+        <div style={{...abs(0, 260, 1280, 200), fontSize: 150, fontFamily: FONT, color: BLACK,
+          transform: `${shake} scale(${pop})`}}>{clean(word.text.trim())}</div>
       )}
       {!hot && (
-        <div style={{...abs(240, 240, 800, 240), border: '16px solid #a81812',
-          borderRadius: 24, color: '#a81812', fontSize: 150, fontWeight: 900,
+        <div style={{...abs(240, 240, 800, 240), border: `16px solid ${RED}`,
+          borderRadius: 24, color: RED, fontSize: 160, fontFamily: FONT,
           transform: `translateX(${exit}px) rotate(-8deg)`}}>
           SETTLED
         </div>
