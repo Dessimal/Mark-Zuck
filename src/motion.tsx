@@ -8,7 +8,9 @@ export const a = (t: number, at: number, d = 1.2) => tween(t, at, at + d, 0, 1, 
 export const b = (t: number, at: number, d = 0.9) => tween(t, at, at + d, 0, 1, B);
 
 // Add an image's name here AFTER uploading it. Missing ones are skipped.
-export const HAVE = ['gavel', 'money', 'crowd'];
+export const HAVE = ['gavel', 'money', 'crowd', 'news2', 'news3',
+  'phone', 'lock', 'founder', 'shop', 'child', 'parent',
+  'politician', 'advertiser', 'courthouse', 'teen', 'family'];
 
 export const Art = ({name, x, y, w, h, style}: {name: string; x: number; y: number;
   w: number; h: number; style?: React.CSSProperties}) =>
