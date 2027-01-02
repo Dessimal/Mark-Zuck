@@ -3,7 +3,7 @@ import {AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, staticFile} from 'r
 import {FPS, OUT, tween, useT, VIDEO_START} from './Origin';
 
 // Add each file's name (without extension) AFTER you upload it
-const HAVE: string[] = [];
+const HAVE: string[] = ['family', 'shop', 'community'];
 // e.g. 'person1', 'cliff', 'thumb', 'family', 'shop', 'community', 'stock1'
 
 const has = (n: string) => HAVE.includes(n);
