@@ -1,104 +1,79 @@
 import React from 'react';
-import {a, b, Beat, Chain} from './motion';
-import {BLACK, ON_BLACK, YELLOW} from './theme';
+import {Img, staticFile} from 'remotion';
+import {a, Beat, Chain, has} from './motion';
+import {BLACK, YELLOW} from './theme';
 
-// users, creators, critics circling one choice
-const Every = (t: number) => (
+const FRIENDS = [[280, 360], [1000, 150], [1130, 330], [1010, 550], [800, 100], [820, 610]];
+
+// phone pulling data from a network of people
+const Harvest = (t: number) => (
   <>
-    {Array.from({length: 18}, (_, i) => {
-      const ang = (i / 18) * Math.PI * 2 + (t - 475) * 0.5;
-      const r = a(t, 475.1 + (i % 6) * 0.1) * (1 - b(t, 479, 1.6) * 0.45);
-      return <div key={i} style={{position: 'absolute', width: 60, height: 60, borderRadius: 30,
-        left: 610 + Math.cos(ang) * 480 * r, top: 330 + Math.sin(ang) * 270 * r,
-        background: i % 3 ? BLACK : YELLOW}} />;
-    })}
+    <svg width={1280} height={720} style={{position: 'absolute'}}>
+      {FRIENDS.map(([x, y], i) => {
+        const p = a(t, 352 + i * 0.7);
+        const f = ((t - 352) * 0.8 + i * 0.17) % 1;
+        return (
+          <g key={i} opacity={p}>
+            <line x1={640} y1={360} x2={640 + (x - 640) * p} y2={360 + (y - 360) * p}
+              stroke={BLACK} strokeWidth={5} />
+            <circle cx={x + (640 - x) * f} cy={y + (360 - y) * f} r={10} fill={YELLOW} />
+            <circle cx={x} cy={y} r={58 * p} fill={BLACK} />
+            <circle cx={x} cy={y - 14} r={17 * p} fill="#fff" />
+            <path d={`M${x - 30} ${y + 36} Q${x} ${y - 6} ${x + 30} ${y + 36}`} fill="#fff" />
+          </g>
+        );
+      })}
+    </svg>
+    {has('phone') && <Img src={staticFile('images/phone.png')} style={{position: 'absolute',
+      left: 480, top: 190, width: 320, height: 340, objectFit: 'contain'}} />}
   </>
 );
 
-const Bars = (at: number, up: boolean) => (t: number) => (
+const MoneyRain = (t: number) => (
   <>
-    {[0, 1, 2, 3, 4, 5].map((i) => {
-      const from = up ? 60 : 440 - i * 10;
-      const to = up ? 110 + i * 75 : 200 - i * 30;
-      const h = from + (to - from) * a(t, at + i * 0.08, 2);
-      return <div key={i} style={{position: 'absolute', left: 300 + i * 120, top: 600 - h,
-        width: 80, height: h, background: i === 5 ? YELLOW : BLACK}} />;
-    })}
-  </>
-);
-
-const Balance = (t: number) => {
-  const tilt = -14 * a(t, 511.8) + 24 * b(t, 512.8, 1.4);
-  const rad = (tilt * Math.PI) / 180;
-  return (
-    <>
-      <div style={{position: 'absolute', left: 626, top: 330, width: 28, height: 270, background: BLACK}} />
-      <div style={{position: 'absolute', left: 240, top: 322, width: 800, height: 18,
-        background: BLACK, transform: `rotate(${tilt}deg)`}} />
-      {[-1, 1].map((d) => (
-        <div key={d} style={{position: 'absolute', left: 640 + d * 400 * Math.cos(rad) - 90,
-          top: 331 + d * 400 * Math.sin(rad) - 90, width: 180, height: 90, borderRadius: 14,
-          background: d < 0 ? YELLOW : BLACK}} />
-      ))}
-    </>
-  );
-};
-
-// more people reached, more who disagree
-const Ripple = (t: number) => (
-  <>
-    {Array.from({length: 130}, (_, i) => {
-      const r = Math.sqrt(i + 1) * 52 * a(t, 522.1, 3);
-      const ang = i * 2.4 + (t - 522) * 0.2;
-      return <div key={i} style={{position: 'absolute', width: 22, height: 22, borderRadius: 11,
-        left: 630 + Math.cos(ang) * r * 1.2, top: 350 + Math.sin(ang) * r * 0.62,
-        background: (i * 37) % 100 < a(t, 523.5, 3) * 55 ? YELLOW : ON_BLACK}} />;
-    })}
+    {has('money') && Array.from({length: 11}, (_, i) => (
+      <Img key={i} src={staticFile('images/money.png')} style={{position: 'absolute', width: 250,
+        left: (i * 397) % 1100, top: -140 + (((t - 380) * (220 + (i % 4) * 70) + i * 97) % 900),
+        transform: `rotate(${(i * 47 + t * 60) % 360}deg)`}} />
+    ))}
   </>
 );
 
 const BEATS: Beat[] = [
-  {at: 435.7, dark: true, text: 'Privacy was only *one front*'},
-  {at: 437.1, dark: true, text: 'The battle for *influence*'},
-  {at: 438.7, dark: true, text: 'Another *question*'},
-  {at: 440.3, dark: true, text: 'Harder to *avoid*'},
-  {at: 443.2, img: 'child', doodle: 'circle'},
-  {at: 446.1, img: 'phone', alt: 'Part of *everyday* life'},
-  {at: 448.6, text: 'Especially for *children*'},
-  {at: 451.2, img: 'crowd', w: 1150},
-  {at: 454.5, text: '*Fewer* restrictions'},
-  {at: 456.8, text: 'Remove *harmful* content'},
-  {at: 459.9, text: 'You *censor* us'},
-  {at: 462.3, text: 'Dangerous ideas *spread*'},
-  {at: 464.6, img: 'parent', doodle: 'arrow'},
-  {at: 468, img: 'politician'},
-  {at: 471.2, img: 'advertiser', w: 900},
-  {at: 475.3, node: Every},
-  {at: 479.4, text: 'One *decision*'},
-  {at: 483.8, text: 'Remove the post'},
-  {at: 486.3, dark: true, text: '*Censorship*'},
-  {at: 488.3, text: 'Leave it up'},
-  {at: 489.8, dark: true, text: '*Irresponsible*'},
-  {at: 491.7, text: 'Change the *algorithm*'},
-  {at: 493.2, node: Bars(493.2, false), doodle: 'arrow'},
-  {at: 495, dark: true, text: 'My reach *collapsed*'},
-  {at: 496.7, text: 'Leave it alone'},
-  {at: 497.9, node: Bars(497.9, true)},
-  {at: 499.8, dark: true, text: 'Engagement over *wellbeing*'},
-  {at: 503.7, dark: true, text: 'No easy *answers*'},
-  {at: 505.3, dark: true, text: 'Pressure doesnt excuse'},
-  {at: 506.8, dark: true, text: '*Every* decision'},
-  {at: 508.8, text: 'Enormous *influence*'},
-  {at: 510.4, text: 'Enormous *responsibility*'},
-  {at: 511.8, node: Balance},
-  {at: 513.9, text: '*Explain* your choices'},
-  {at: 515.7, text: 'Face the *consequences*'},
-  {at: 518.2, dark: true, text: 'A difficult *truth*'},
-  {at: 520.7, dark: true, text: 'About *leadership*'},
-  {at: 522.3, dark: true, node: Ripple},
-  {at: 526.4, dark: true, text: 'The more *power* you have'},
-  {at: 528.6, dark: true, text: 'The harder to say'},
-  {at: 529.9, dark: true, text: 'It *doesnt matter*'},
+  {at: 340.2, dark: true, text: 'When users dont *understand*'},
+  {at: 342.7, dark: true, text: 'How their *data*'},
+  {at: 343.7, dark: true, text: 'Is *collected*'},
+  {at: 344.5, dark: true, text: 'Or shared'},
+  {at: 346.1, text: '*2018*'},
+  {at: 348.2, text: 'Cambridge *Analytica*'},
+  {at: 351.7, node: Harvest},
+  {at: 365.6, img: 'lock', doodle: 'burst', alt: '*Weaknesses* exposed'},
+  {at: 371.4, text: 'Federal *Trade* Commission'},
+  {at: 372.6, img: 'gavel', doodle: 'burst'},
+  {at: 374.2, text: '*$5 billion* penalty'},
+  {at: 376.9, text: '*Sweeping* changes'},
+  {at: 378.6, text: 'Privacy *oversight*'},
+  {at: 380.5, dark: true, node: MoneyRain},
+  {at: 383, dark: true, text: 'For most *unimaginable*'},
+  {at: 385.5, dark: true, text: 'For *Facebook*'},
+  {at: 387.2, dark: true, text: 'A financial *penalty*'},
+  {at: 389.2, img: 'founder', doodle: 'circle'},
+  {at: 394.6, img: 'photos', alt: 'People shared their *lives*'},
+  {at: 397.9, img: 'lock', doodle: 'arrow', alt: 'Was it *protected*'},
+  {at: 403.2, dark: true, text: 'To many *critics*'},
+  {at: 404.7, dark: true, text: 'The story had *changed*'},
+  {at: 406.6, dark: true, text: 'Brilliant young *founder*'},
+  {at: 410.4, dark: true, text: 'Face of a *powerful* company'},
+  {at: 414.4, text: '*Privacy*'},
+  {at: 415.5, text: '*Politics*'},
+  {at: 416.4, text: 'Public *trust*'},
+  {at: 418.1, dark: true, text: 'Heres where *success*'},
+  {at: 418.9, dark: true, text: 'Gets *complicated*'},
+  {at: 420.5, img: 'shop', w: 900},
+  {at: 425.2, img: 'crowd', w: 1150},
+  {at: 427.9, dark: true, text: 'A *public* crisis'},
+  {at: 430, img: 'magnifier', alt: 'The same *scale*'},
+  {at: 432.7, text: 'Failures *cant hide*'},
 ];
 
-export const Moderation = () => <Chain beats={BEATS} end={532.5} />;
+export const Privacy = () => <Chain beats={BEATS} end={435.7} />;
